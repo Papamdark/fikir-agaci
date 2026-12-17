@@ -11,9 +11,9 @@
 <meta property="og:title" content="Fikir Ağacı · Celil Yıldırım" />
 <meta property="og:description" content="Olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim." />
 <meta property="og:url" content="https://papamdark.github.io/" />
-<meta property="og:image" content="https://papamdark.github.io/assets/og.jpg" />
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+<meta property="og:image" content="https://papamdark.github.io/assets/og.jpg?v=2" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=2" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;1,400&family=Cinzel:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Syne:wght@700;800&display=swap&subset=latin,latin-ext" rel="stylesheet" />
@@ -252,43 +252,45 @@
     opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto;
   }
 
-  /* Independent Ultra-Transparent Floating Glass Navigation Buttons */
+  /* Independent Soft-Frosted Premium Glass Navigation Buttons */
   .tabs {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
   }
   .tab {
     position: relative;
-    height: 36px; padding: 0 19px;
+    height: 36px; padding: 0 20px;
     border-radius: 999px;
     font-family: var(--sans);
     font-size: 13px; font-weight: 450; letter-spacing: 0.008em;
-    color: rgba(245, 245, 247, 0.58);
-    background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    color: rgba(245, 245, 247, 0.50);
+    background: rgba(255, 255, 255, 0.032);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
     transition:
-      color 0.34s var(--ease),
-      background 0.36s var(--ease),
+      color 0.36s var(--ease),
+      background 0.38s var(--ease),
       border-color 0.38s var(--ease),
-      box-shadow 0.42s var(--ease),
+      box-shadow 0.44s var(--ease),
       transform 0.28s var(--ease-spring);
   }
   .tab:hover {
-    color: rgba(245, 245, 247, 0.94);
-    background: rgba(255, 255, 255, 0.065);
-    border-color: rgba(255, 255, 255, 0.20);
+    color: rgba(245, 245, 247, 0.90);
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
     transform: translateY(-1px);
   }
   .tab:active { transform: scale(0.96); }
   .tab.is-active {
     color: #ffffff; font-weight: 500;
-    background: rgba(255, 255, 255, 0.095);
-    border-color: var(--accent-border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.145) 0%, rgba(255, 255, 255, 0.065) 100%);
+    border-color: rgba(255, 255, 255, 0.14);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.22),
-      0 8px 24px -10px rgba(0, 0, 0, 0.68),
-      0 0 22px -10px var(--accent-glow);
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 10px 28px -12px rgba(0, 0, 0, 0.72),
+      0 0 28px -14px var(--accent-glow);
   }
 
   /* Right utility triad: Letterboxd · 1000Kitap · Sound (identical 36x36 ultra-transparent smoked glass circles) */
@@ -479,75 +481,82 @@
     display: flex; align-items: center;
   }
 
-  /* Compact Magnetic Smoked-Glass Trigger ("Oku ->") */
+  /* Soft-Frosted Apple Liquid Glass Trigger ("Oku ->", zero harsh outline ring) */
   .cta-glass {
     position: relative; overflow: hidden;
-    display: inline-flex; align-items: center; gap: 10px;
-    height: 38px; padding: 0 20px; border-radius: 999px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
-    border: 1px solid var(--accent-border);
+    display: inline-flex; align-items: center; gap: 9px;
+    height: 38px; padding: 0 21px; border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.115) 0%, rgba(255, 255, 255, 0.048) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.11);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.20),
-      0 12px 30px -10px rgba(0, 0, 0, 0.80),
-      0 0 22px -12px var(--accent-glow);
-    backdrop-filter: blur(20px) saturate(150%);
-    -webkit-backdrop-filter: blur(20px) saturate(150%);
-    font-size: 12px; font-weight: 500; letter-spacing: 0.12em;
-    text-transform: uppercase; color: rgba(255, 255, 255, 0.92);
+      0 12px 32px -12px rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    font-size: 13px; font-weight: 450; letter-spacing: 0.012em;
+    color: rgba(255, 255, 255, 0.90);
     transition:
-      background 0.34s ease,
-      border-color 0.34s ease,
-      box-shadow 0.38s var(--ease),
-      transform 0.24s var(--ease-spring);
+      color 0.3s ease,
+      background 0.36s var(--ease),
+      border-color 0.36s var(--ease),
+      box-shadow 0.4s var(--ease),
+      transform 0.26s var(--ease-spring);
     will-change: transform;
   }
   .cta-glass::before {
     content: ""; position: absolute; inset: 0;
-    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.18) 50%, transparent 80%);
-    transform: translateX(-110%);
-    transition: transform 0.72s var(--ease);
+    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.16) 50%, transparent 78%);
+    transform: translateX(-115%);
+    transition: transform 0.76s var(--ease);
     pointer-events: none;
   }
-  .cta-glass:hover::before { transform: translateX(110%); }
+  .cta-glass:hover::before { transform: translateX(115%); }
   .cta-glass:hover {
     color: #ffffff;
-    background: linear-gradient(135deg, var(--accent-soft), rgba(255, 255, 255, 0.08));
-    border-color: var(--accent);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
+    border-color: rgba(255, 255, 255, 0.22);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.30),
-      0 14px 36px -10px rgba(0, 0, 0, 0.90),
-      0 0 30px -8px var(--accent-glow);
+      0 14px 36px -10px rgba(0, 0, 0, 0.86),
+      0 0 28px -12px var(--accent-glow);
   }
   .cta-glass:active { transform: scale(0.96) !important; }
   .cta-glass svg {
-    width: 13px; height: 13px; stroke: var(--accent); fill: none;
-    stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round;
+    width: 13.5px; height: 13.5px; stroke: rgba(255, 255, 255, 0.64); fill: none;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
     transition: transform 0.32s var(--ease), stroke 0.32s ease;
   }
   .cta-glass:hover svg { transform: translateX(3px); stroke: #ffffff; }
 
-  /* Whisper-translucent chapter segments at bottom center (subtle yet clearly readable) */
+  /* Ultra-translucent Auto-Fading Ghost Chapter Rail (melts away when idle, reveals softly on navigation or bottom hover) */
   .chapter-rail {
-    position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
-    z-index: 14; display: flex; align-items: center; gap: 9px;
+    position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 14; display: flex; align-items: center; gap: 8px;
+    padding: 18px 28px 6px;
     pointer-events: auto;
-    opacity: 0.66;
-    transition: opacity 0.4s var(--ease);
+    opacity: 0.08;
+    transition: opacity 0.95s var(--ease);
   }
-  .chapter-rail:hover { opacity: 0.96; }
+  .chapter-rail.is-awake {
+    opacity: 0.56;
+    transition: opacity 0.36s var(--ease);
+  }
+  .chapter-rail:hover {
+    opacity: 0.76;
+    transition: opacity 0.3s var(--ease);
+  }
   .ch-seg { padding: 10px 0; cursor: pointer; }
   .ch-seg::after {
     content: ""; display: block;
-    width: 22px; height: 2px; border-radius: 99px;
-    background: rgba(255, 255, 255, 0.24);
-    transition: width 0.52s var(--ease-velvet), background 0.42s ease, opacity 0.42s ease, box-shadow 0.42s ease;
+    width: 18px; height: 1.5px; border-radius: 99px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: width 0.52s var(--ease-velvet), background 0.42s ease, opacity 0.42s ease;
   }
-  .ch-seg:hover::after { background: rgba(255, 255, 255, 0.70); width: 28px; }
+  .ch-seg:hover::after { background: rgba(255, 255, 255, 0.62); width: 24px; }
   .ch-seg.is-active::after {
-    width: 42px;
-    background: var(--accent);
-    opacity: 0.92;
-    box-shadow: 0 0 12px var(--accent-glow);
+    width: 36px;
+    background: rgba(255, 255, 255, 0.72);
+    opacity: 0.9;
   }
 
   /* ======================= VIEW B: BUTTERY-SMOOTH YAZILAR (FLOATING LIQUID GLASS GLIDE) ======================= */
@@ -1621,6 +1630,7 @@ const Particles = (() => {
       ptr.ty = (e.clientY / window.innerHeight) - 0.5;
       ptr.tmx = e.clientX;
       ptr.tmy = e.clientY;
+      if (curTab === 'quotes' && e.clientY > window.innerHeight - 130) wakeRail(1800);
     });
     (function parallaxLoop() {
       requestAnimationFrame(parallaxLoop);
@@ -1718,12 +1728,20 @@ const Particles = (() => {
     if (curTab === 'writings' && item.trackKey) SoundEngine.setTrack(item.trackKey);
   }
 
-  /* ---- Quotes Chapter Rail ---- */
+  /* ---- Quotes Auto-Fading Chapter Rail ---- */
+  let railTimer = null;
+  function wakeRail(ms = 2100) {
+    if (!chapterRail) return;
+    chapterRail.classList.add('is-awake');
+    clearTimeout(railTimer);
+    railTimer = setTimeout(() => chapterRail.classList.remove('is-awake'), ms);
+  }
   function renderChapters() {
     chapterRail.innerHTML = QUOTES.map((_, i) => `<button type="button" class="ch-seg ${i === quoteIdx ? 'is-active' : ''}" data-idx="${i}" aria-label="Alıntı ${i + 1}"></button>`).join('');
   }
   function syncChapters() {
     chapterRail.querySelectorAll('.ch-seg').forEach((el, i) => el.classList.toggle('is-active', i === quoteIdx));
+    wakeRail(2100);
   }
 
   function renderQuoteHero(animate = false) {
