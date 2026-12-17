@@ -20,6 +20,7 @@ window.FA_LEAVES = [
     img: "assets/glass/01-gul.jpg",
     scene: "assets/scenes/01-lebowski.jpg?v=5",
     video: "assets/videos/01-lebowski-tr.mp4?v=6",
+    videoEn: "assets/videos/01-lebowski-en.mp4?v=1",
     fit: "cover",
     focal: "50% 42%",
     titleStyle: "editorial",
@@ -61,7 +62,7 @@ window.FA_LEAVES = [
           b: "Online, people usually credit this line to <em>Saadi Shirazi</em>, though it doesn't appear word for word in his original Persian texts. Still, when I dug into it, I found the real thought behind it in Chapter 8 of Saadi’s 1258 book <em>Gulistan</em>:",
           orig: "حکایت بر مزاج مستمع گوی / اگر خواهی که دارد با تو میلی - “Speak in a way that fits the listener's nature, if you want them to listen to you.”" },
         { k: "03 · NOTE",
-          b: "Whether something is true doesn't depend on how you say it, but whether it actually reaches someone almost always does. The speaker is responsible for their tone, and the listener for hearing the truth past it." }
+          b: "Whether something is true doesn't depend on tone, but whether it can reach the other person often does. The speaker is responsible for how they say it, and the listener is responsible for hearing the essence without getting stuck on the tone." }
       ]
     }
   },
@@ -330,7 +331,7 @@ window.FA_MANIFESTO = {
   },
   en: {
     greeting: "Hello,",
-    body: "Welcome to my idea tree. For as long as I can remember, I have been someone who loves to write and share what I write. Over the years, I first shared my pieces on philosophy and book servers on Discord, then on Reddit, and finally on Medium. Years later, I realized I feel much closer to the idea of \"expressing myself\" than simply writing. I even noticed that I can express myself in \"Celil-ish\" in a foreign language too. What I want to show you here is not just facts or little details I noticed, but how things affect me and how I internalize them. Whenever I come across the art or work of people like me, I get genuinely excited; I hope I can leave that same spark in whoever reads this.",
+    body: "Welcome to my idea tree. For as long as I can remember, I've been someone who loves writing and sharing what I write. Up until now, I shared my writing first on philosophy and book servers on Discord, then on Reddit, and finally on Medium. Years later, I realized I'm closer to the idea of \"expressing myself\" than to writing itself. I even saw that I could express myself in \"Celil-ish\" in a foreign language. What I want to show you here isn't information or the details I've caught, but how things affect me and how I internalize them. When I see the content and art of people like me, I get all giddy inside; I hope I can leave the same effect on the people I reach.",
     hint: "Please use your arrow keys."
   }
 };
@@ -382,11 +383,11 @@ window.FA_WRITINGS = [
 
         <p>You might start praising yourself, highlighting what you’ve achieved, and brushing off what other people think of you way more than you normally ever would. Underneath behavior that looks like arrogance at first, there is often just an effort to protect a wounded sense of self. In psychology, this can be explained through ideas like <strong>self-esteem maintenance</strong>, <strong>compensation</strong>, and its stronger form, <strong>overcompensation</strong>. So what the mind is doing isn’t meaningless at all. When how you see yourself is constantly under attack, the system builds a counterweight.</p>
 
-        <p>The problem starts when that threat is gone, yet you keep that defense up anyway. That is where it turns against us, because the thoughts that kept you standing for a while, like <strong>“I don’t need anyone, I don’t care what people think, I’m already good enough,”</strong> stop being just a defense over time and become part of your identity. What protected you from other people’s attacks in the beginning now starts keeping anyone from getting close to you.</p>
+        <p>But then again, when that threat no longer exists and you still keep protecting it, it starts working against us, because the thoughts that once kept you standing, like <strong>“I don’t need anyone, I don’t care what anyone thinks, I’m already good enough,”</strong> can stop being a defense over time and turn into part of your identity. What first protected you from other people’s attacks now starts keeping people from getting close to you.</p>
 
         <p>There is a <a href="https://www.youtube.com/watch?v=n3Xv_g3g-mA" target="_blank" rel="noopener" class="inline-link">great video</a> I watched years ago that explains this really well and gave me inspiration too. Don’t worry, it’s not long or complicated, so you can watch it without getting bored.</p>
 
-        <p>I could connect this to a lot of other places. Whenever I scroll through people’s posts on other subs, I see examples ranging from extreme narcissism all the way to extreme self-devaluation. When I feel like it might actually do some good, maybe we’ll POKE into that too.</p>
+        <p>I could link this topic to a lot of places; when I stalk people on other subs, there are examples all the way from extreme narcissists to people doing extreme self-devaluation. When I think it’ll actually be useful, maybe we’ll put a FINGUR on that point too.</p>
       `
     }
   },

@@ -1218,10 +1218,33 @@
     *, *::before, *::after { transition-duration: 0.05s !important; animation: none !important; }
   }
   .app.instant, .app.instant * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  /* ======================= LANGUAGE GATE (APPLE-STYLE TÜRKÇE / ENGLISH) ======================= */
+  .app.intro-open.lang-open .gate-intro { opacity:0; visibility:hidden; pointer-events:none; }
+  .gate-lang { transform:none; }
+  .app.lang-open .gate-lang { opacity:1; visibility:visible; pointer-events:auto; transition: opacity .85s var(--ease-velvet), visibility 0s; }
+  .gate-lang.is-leaving { opacity:0 !important; transform:scale(.985) !important; transition: opacity .7s var(--ease-velvet), transform .8s var(--ease-velvet) !important; }
+  .lang-inner { display:flex; flex-direction:column; align-items:center; gap:34px; animation: langRise 1.2s cubic-bezier(.19,1,.22,1) .1s both; }
+  @keyframes langRise { from { opacity:0; transform:translate3d(0,14px,0); } to { opacity:1; transform:none; } }
+  .lang-prompt { position:relative; height:20px; width:340px; text-align:center; font-family:var(--sans); font-size:12px; letter-spacing:.32em; text-transform:uppercase; color:rgba(245,240,232,.46); }
+  .lang-prompt span { position:absolute; inset:0; transition: opacity .9s var(--ease-velvet), transform .9s var(--ease-velvet); }
+  .lang-prompt span.is-off { opacity:0; transform:translate3d(0,6px,0); }
+  .lang-options { display:flex; align-items:center; gap:clamp(36px,5vw,72px); }
+  .lang-sep { width:1px; height:46px; background:linear-gradient(180deg,transparent,rgba(255,255,255,.18),transparent); }
+  .lang-opt { position:relative; padding:6px 4px 14px; font-family:var(--fraunces); font-optical-sizing:auto; font-style:italic; font-weight:320; font-size:clamp(40px,4.4vw,60px); letter-spacing:-.028em; color:rgba(255,250,244,.30); transition: color .55s var(--ease-velvet), text-shadow .6s var(--ease-velvet), transform .6s var(--ease-velvet), opacity .4s ease; }
+  .lang-opt::after { content:""; position:absolute; left:18%; right:18%; bottom:2px; height:1px; background:linear-gradient(90deg,transparent,rgba(244,223,196,.75),transparent); transform:scaleX(0); transition: transform .7s var(--ease-velvet); }
+  .lang-opt.is-focus { color:#fff8ee; text-shadow:0 0 34px rgba(255,236,204,.38); transform:translate3d(0,-2px,0); }
+  .lang-opt.is-focus::after { transform:scaleX(1); }
+  .gate-lang.is-leaving .lang-opt:not(.is-focus) { opacity:0; }
+  .lang-keys { display:flex; gap:6px; opacity:.72; }
+  .lang-keys .mac-key { width:30px; height:24px; pointer-events:none; }
+  .app.instant .lang-inner { animation:none; }
+  .app.lang-en .btn-lb, .app.lang-en .btn-1k { display:none; }
+  .cartoon-caption { position:absolute; right:clamp(54px,6.2vw,118px); top:calc(50% + min(39vh,345px) + 14px); font-family:var(--body-serif); font-style:italic; font-size:14px; color:rgba(245,245,247,.62); text-shadow:0 2px 12px rgba(0,0,0,.9); opacity:0; transition:opacity .6s var(--ease); pointer-events:none; }
+  .app.lang-en.fit-cartoon .cartoon-caption { opacity:1; }
 </style>
 </head>
 <body>
-  <div class="app intro-open tab-quotes" id="app">
+  <div class="app intro-open lang-open tab-quotes" id="app">
     <div class="cursor-aura" aria-hidden="true"></div>
 
     <!-- Full-Screen Cinema Stage -->
@@ -1277,6 +1300,7 @@
           </div>
         </main>
 
+        <div class="cartoon-caption" id="cartoon-caption" aria-hidden="true">Intensive Care &nbsp;·&nbsp; “Be prepared for anything!..”</div>
         <div class="chapter-rail" id="chapter-rail" aria-label="Bölümler"></div>
       </section>
 
@@ -1311,10 +1335,27 @@
       <div class="silk-vignette"></div>
     </div>
 
+    <!-- Apple-style Language Selection Gate (Türkçe / English) -->
+    <div class="gate gate-lang" id="gate-lang">
+      <div class="lang-inner">
+        <div class="lang-prompt" aria-hidden="true"><span id="lp-tr">Dilini seç</span><span id="lp-en" class="is-off">Choose your language</span></div>
+        <div class="lang-options" role="radiogroup" aria-label="Dil / Language">
+          <button type="button" class="lang-opt" data-lang="tr" lang="tr" role="radio">Türkçe</button>
+          <span class="lang-sep" aria-hidden="true"></span>
+          <button type="button" class="lang-opt" data-lang="en" lang="en" role="radio">English</button>
+        </div>
+        <div class="lang-keys" aria-hidden="true">
+          <span class="mac-key lk" data-key="ArrowLeft"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></span>
+          <span class="mac-key lk" data-key="ArrowRight"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></span>
+          <span class="mac-key lk lk-enter" data-key="Enter"><svg viewBox="0 0 16 16"><path d="M12.5 3.5v5h-9M6.5 5.5l-3 3 3 3"/></svg></span>
+        </div>
+      </div>
+    </div>
+
     <!-- Opening Screen: Celil's Verbatim Personal Letter FIRST + Modern Floating Glass Arrow Keys -->
     <div class="gate gate-intro" id="gate-intro">
       <div class="intro-letter-wrap">
-        <h1 class="intro-hello">Merhaba<span class="hello-punct" aria-hidden="true"><span class="p-bang">!</span><span class="p-comma">,</span></span></h1>
+        <h1 class="intro-hello"><span id="hello-word">Merhaba</span><span class="hello-punct" aria-hidden="true"><span class="p-bang">!</span><span class="p-comma">,</span></span></h1>
         <div class="intro-prose-wrap">
           <p class="intro-prose" id="intro-prose">Fikir ağacıma hoş geldin. Kendimi bildim bileli yazmayı ve yazdıklarımı paylaşmayı seven bir insanım. Bu zamana kadar önce Discord'daki felsefe ve kitap sunucularında, sonrasında Reddit'te, en sonunda da Medium'da yazılarımı paylaştım. Yıllar sonra yazmaktan çok "kendimi ifade etme" kavramına yakın olduğumu fark ettim. Hatta yabancı bir dilde bile kendimi "Celilce" ifade edebildiğimi gördüm. Burada sana göstermek istediğim şey; bilgilerden ya da yakaladığım detaylardan ziyade, olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim. Ben bana benzeyen insanların içeriklerini, sanatlarını gördüğümde kıpır kıpır oluyorum; dilerim aynı etkiyi ben de muhataplarında bırakabilirim.</p>
         </div>
@@ -1326,7 +1367,7 @@
               <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
               <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ yön tuşu"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
             </div>
-            <p class="mac-keys-label">Lütfen yön tuşlarını kullanın.</p>
+            <p class="mac-keys-label" id="intro-keys-label">Lütfen yön tuşlarını kullanın.</p>
           </div>
           <img class="intro-sign" src="assets/celil-imza.png" alt="Celil" />
         </div>
@@ -1334,13 +1375,13 @@
     </div>
   </div>
 
-<script src="leaves.js?v=16"></script>
+<script src="leaves.js?v=17"></script>
 <script>
 "use strict";
 
 const QUOTES = window.FA_LEAVES || [];
 const WRITINGS = window.FA_WRITINGS || [];
-const MANI = (window.FA_MANIFESTO && window.FA_MANIFESTO.tr) || {};
+const MANI_ALL = window.FA_MANIFESTO || {};
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const TITLE_FONT_MAP = {
@@ -1600,6 +1641,10 @@ const Particles = (() => {
   const monoProgress = $('#mono-progress');
   const btnMonoClose = $('#btn-mono-close');
 
+  let curLang = 'tr';
+  try { if (localStorage.getItem('fa_lang') === 'en') curLang = 'en'; } catch (e) {}
+  const L = (tr, en) => curLang === 'en' ? en : tr;
+  let introReadyAt = 0;
   let curTab = 'quotes';
   let quoteIdx = 0;
   let writingIdx = 0;
@@ -1663,30 +1708,34 @@ const Particles = (() => {
     } else {
       inner = `<img class="slide-media ${isStill ? 'is-still' : ''}" src="${media}" alt="" style="object-position:${focal}" loading="eager" />`;
     }
-    if (item.video) {
-      inner += `<video class="slide-video" src="${item.video}" poster="${media}" muted loop playsinline preload="auto" style="object-position:${focal}"></video>`;
+    const vid = (curLang === 'en' && item.videoEn) ? item.videoEn : item.video;
+    if (vid) {
+      inner += `<video class="slide-video" src="${vid}" poster="${media}" muted loop playsinline preload="auto" style="object-position:${focal}"></video>`;
     }
     return inner;
   }
 
-  const allEntries = [
-    ...QUOTES.map((q, i) => ({ key: 'quotes-' + i, item: q })),
-    ...WRITINGS.map((w, i) => ({ key: 'writings-' + i, item: w }))
-  ];
-  slidesEl.innerHTML = allEntries.map(({ key, item }) => `<div class="slide" data-key="${key}">${buildMediaMarkup(item, true)}</div>`).join('');
-
   const slideMap = new Map();
-  slidesEl.querySelectorAll('.slide').forEach(el => {
-    slideMap.set(el.dataset.key, el);
-    const v = el.querySelector('video');
-    if (v) {
-      if (v.readyState >= 2) v.classList.add('is-ready');
-      else {
-        v.addEventListener('loadeddata', () => v.classList.add('is-ready'), { once: true });
-        v.addEventListener('canplay', () => v.classList.add('is-ready'), { once: true });
+  function rebuildSlides() {
+    slideMap.clear();
+    const allEntries = [
+      ...QUOTES.map((q, i) => ({ key: 'quotes-' + i, item: q })),
+      ...WRITINGS.map((w, i) => ({ key: 'writings-' + i, item: w }))
+    ];
+    slidesEl.innerHTML = allEntries.map(({ key, item }) => `<div class="slide" data-key="${key}">${buildMediaMarkup(item, true)}</div>`).join('');
+    slidesEl.querySelectorAll('.slide').forEach(el => {
+      slideMap.set(el.dataset.key, el);
+      const v = el.querySelector('video');
+      if (v) {
+        if (v.readyState >= 2) v.classList.add('is-ready');
+        else {
+          v.addEventListener('loadeddata', () => v.classList.add('is-ready'), { once: true });
+          v.addEventListener('canplay', () => v.classList.add('is-ready'), { once: true });
+        }
       }
-    }
-  });
+    });
+  }
+  rebuildSlides();
 
   function syncActiveSlide() {
     const target = curTab + '-' + curIdx();
@@ -1737,7 +1786,7 @@ const Particles = (() => {
   function renderQuoteHero(animate = false) {
     const q = QUOTES[quoteIdx];
     if (!q) return;
-    const qt = q.tr;
+    const qt = q[curLang] || q.tr;
     pTitle.dataset.style = q.titleStyle || 'editorial';
     pTitle.innerHTML = `${qt.p[0]} ${qt.p[1]} <em>${qt.p[2]}</em>`;
     pNote.textContent = qt.visualNote || '';
@@ -1757,7 +1806,7 @@ const Particles = (() => {
   /* ---- Buttery-Smooth Yazılar List with 60fps Spring-Tracked Floating Liquid Glass ---- */
   function renderWritingsList() {
     wList.innerHTML = `<div class="w-glide" id="w-glide" aria-hidden="true"></div>` + WRITINGS.map((w, i) => {
-      const wt = w.tr;
+      const wt = w[curLang] || w.tr;
       return `<button type="button" class="w-row ${i === writingIdx ? 'is-focused' : ''}" data-idx="${i}">
         <div class="w-inner">
           <div class="w-meta">
@@ -1829,12 +1878,12 @@ const Particles = (() => {
 
     let heroBlock = '', bodyBlock = '', nextTitle = '';
     if (curTab === 'quotes') {
-      const qt = item.tr, nqt = nextItem.tr;
+      const qt = item[curLang] || item.tr, nqt = nextItem[curLang] || nextItem.tr;
       nextTitle = nqt.p.join(' ');
       heroBlock = `
-        <div class="mono-kicker"><span class="mono-kicker-dot"></span><span>${esc(item.kickerTr || item.dateTr)}</span></div>
+        <div class="mono-kicker"><span class="mono-kicker-dot"></span><span>${esc(L(item.kickerTr || item.dateTr, item.kickerEn || item.dateEn))}</span></div>
         <h1 class="p-title" data-style="${style}" style="cursor:default">${qt.p[0]} ${qt.p[1]} <em>${qt.p[2]}</em></h1>
-        <div class="mono-src">${esc(noOrphan(qt.src))} · ${esc(item.dateTr)}</div>
+        <div class="mono-src">${esc(noOrphan(qt.src))} · ${esc(L(item.dateTr, item.dateEn))}</div>
         ${qt.visualNote ? `<p class="p-note">${esc(qt.visualNote)}</p>` : ''}`;
       bodyBlock = `<div class="origin-list">${qt.steps.map(st => {
         let html = `<div class="sec-k">${st.k}</div>`;
@@ -1845,7 +1894,7 @@ const Particles = (() => {
         return `<section class="origin-sec">${html}</section>`;
       }).join('')}</div>`;
     } else {
-      const wt = item.tr, nwt = nextItem.tr;
+      const wt = item[curLang] || item.tr, nwt = nextItem[curLang] || nextItem.tr;
       nextTitle = nwt.titleHtml.replace(/<[^>]+>/g, '');
       heroBlock = `
         <div class="mono-kicker"><span class="mono-kicker-dot"></span><span>${esc(wt.flair)} · ${esc(wt.date)}</span></div>
@@ -1855,14 +1904,14 @@ const Particles = (() => {
 
     monoContent.innerHTML = `
       <header class="mono-hero">
-        <div class="mono-hero-media">${buildMediaMarkup(item.id === '1' ? { ...item, video: null } : item, false)}</div>
+        <div class="mono-hero-media">${buildMediaMarkup(item.id === '1' ? { ...item, video: null, videoEn: null } : item, false)}</div>
         <div class="mono-hero-shade"></div>
         <div class="mono-hero-inner">${heroBlock}</div>
       </header>
       <div class="mono-body-wrap">
         ${bodyBlock}
         <div class="up-next">
-          <div class="up-next-lbl">Sıradaki</div>
+          <div class="up-next-lbl">${L('Sıradaki', 'Up Next')}</div>
           <button type="button" class="up-next-card" id="btn-up-next">
             <img src="${nextMedia}" alt="" style="object-position:${nextFocal}" />
             <div class="up-next-inner">
@@ -1970,7 +2019,8 @@ const Particles = (() => {
   }
 
   function advanceFromIntro(keyName) {
-    if (gateTransitioning || !app.classList.contains('intro-open')) return;
+    if (gateTransitioning || !app.classList.contains('intro-open') || app.classList.contains('lang-open')) return;
+    if (performance.now() < introReadyAt) return;
     gateTransitioning = true;
     if (keyName) flashKeys(keyName);
     SoundEngine.setScene('in');
@@ -2060,7 +2110,7 @@ const Particles = (() => {
   btnMute.addEventListener('click', () => {
     const on = SoundEngine.toggleMute();
     btnMute.classList.toggle('is-muted', !on);
-    btnMute.dataset.tip = on ? 'Ses' : 'Sessiz';
+    btnMute.dataset.tip = on ? L('Ses', 'Sound') : L('Sessiz', 'Muted');
     icoMute.innerHTML = on
       ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>'
       : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
@@ -2080,8 +2130,70 @@ const Particles = (() => {
   window.addEventListener('pointerdown', unlockOnce, { passive: true });
   window.addEventListener('keydown', unlockOnce, { passive: true });
 
+  function applyLang() {
+    document.documentElement.lang = curLang;
+    document.title = L('Fikir Ağacı · Celil Yıldırım', 'The Idea Tree · Celil Yıldırım');
+    app.classList.toggle('lang-en', curLang === 'en');
+    tabQuotes.textContent = L('Alıntılar', 'Quotes');
+    tabWritings.textContent = L('Yazılar', 'Writings');
+    btnOpen.querySelector('span').textContent = L('Oku', 'Read');
+    btnMonoClose.querySelector('span').textContent = L('Sahneye Dön', 'Back');
+    $('#w-heading').textContent = L('Yazılarım', 'My Writings');
+    btnMute.dataset.tip = btnMute.classList.contains('is-muted') ? L('Sessiz', 'Muted') : L('Ses', 'Sound');
+    $('#hello-word').textContent = L('Merhaba', 'Hello');
+    const m = MANI_ALL[curLang] || MANI_ALL.tr || {};
+    $('#intro-prose').textContent = m.body || '';
+    $('#intro-keys-label').textContent = L('Lütfen yön tuşlarını kullanın.', 'Please use your arrow keys.');
+    rebuildSlides(); renderChapters(); renderQuoteHero(false); renderWritingsList(); applyTheme();
+  }
+
+  /* ---- Language Gate (Apple-style Türkçe / English) ---- */
+  const gateLang = $('#gate-lang');
+  const langOpts = Array.from(document.querySelectorAll('.lang-opt'));
+  let langFocus = curLang === 'en' ? 1 : 0;
+  function syncLangFocus() {
+    langOpts.forEach((b, i) => { b.classList.toggle('is-focus', i === langFocus); b.setAttribute('aria-checked', i === langFocus ? 'true' : 'false'); });
+  }
+  const lpTr = $('#lp-tr'), lpEn = $('#lp-en');
+  const lpTimer = setInterval(() => {
+    if (!app.classList.contains('lang-open')) { clearInterval(lpTimer); return; }
+    lpTr.classList.toggle('is-off'); lpEn.classList.toggle('is-off');
+  }, 2600);
+  function chooseLang(l) {
+    if (!app.classList.contains('lang-open') || gateLang.classList.contains('is-leaving')) return;
+    curLang = l === 'en' ? 'en' : 'tr';
+    langFocus = curLang === 'en' ? 1 : 0;
+    syncLangFocus();
+    try { localStorage.setItem('fa_lang', curLang); } catch (e) {}
+    applyLang();
+    SoundEngine.start();
+    gateLang.classList.add('is-leaving');
+    setTimeout(() => {
+      app.classList.remove('lang-open');
+      gateLang.classList.remove('is-leaving');
+      requestAnimationFrame(() => { app.classList.add('booted'); introReadyAt = performance.now() + 2600; });
+    }, 720);
+  }
+  langOpts.forEach((b, i) => {
+    b.addEventListener('pointerenter', () => { langFocus = i; syncLangFocus(); });
+    b.addEventListener('click', () => chooseLang(b.dataset.lang));
+  });
+
   const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
   document.addEventListener('keydown', e => {
+    if (app.classList.contains('lang-open')) {
+      if (ARROWS.includes(e.key)) {
+        e.preventDefault();
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') langFocus = 0;
+        else langFocus = 1;
+        syncLangFocus(); flashKeys(e.key);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flashKeys('Enter');
+        chooseLang(langFocus ? 'en' : 'tr');
+      }
+      return;
+    }
     if (app.classList.contains('intro-open')) {
       if (ARROWS.includes(e.key) || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
@@ -2148,16 +2260,21 @@ const Particles = (() => {
   });
 
   /* ---- Boot ---- */
-  renderChapters();
-  renderQuoteHero(false);
-  renderWritingsList();
-  applyTheme();
+  if (directMode && params.get('lang')) curLang = params.get('lang') === 'en' ? 'en' : 'tr';
+  langFocus = curLang === 'en' ? 1 : 0;
+  applyLang();
+  syncLangFocus();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncWritingGlide(true));
 
   if (directMode) {
     app.classList.add('instant');
-    if (params.get('view') === 'intro') app.classList.add('booted');
-    else {
+    if (params.get('view') === 'lang') {
+      /* keep the language gate open */
+    } else if (params.get('view') === 'intro') {
+      app.classList.remove('lang-open');
+      app.classList.add('booted');
+    } else {
+      app.classList.remove('lang-open');
       app.classList.add('booted');
       enterApp(initialTarget || {
         tab: params.get('tab') === 'writings' ? 'writings' : 'quotes',
@@ -2166,8 +2283,6 @@ const Particles = (() => {
       });
     }
     requestAnimationFrame(() => syncWritingGlide(true));
-  } else {
-    requestAnimationFrame(() => requestAnimationFrame(() => app.classList.add('booted')));
   }
 })();
 </script>
