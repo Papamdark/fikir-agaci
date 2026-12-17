@@ -10,8 +10,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Fikir Ağacı · Celil Yıldırım" />
 <meta property="og:description" content="Olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim." />
-<meta property="og:url" content="https://papamdark.github.io/" />
-<meta property="og:image" content="https://papamdark.github.io/assets/og.jpg?v=2" />
+<meta property="og:url" content="https://celilinfikiragaci.github.io/" />
+<meta property="og:image" content="https://celilinfikiragaci.github.io/assets/og.jpg?v=2" />
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=2" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -924,44 +924,98 @@
     transition: opacity 0.92s var(--ease-velvet) 0.14s, transform 0.98s var(--ease-velvet) 0.14s, visibility 0s;
   }
 
-  /* Opening Screen: Celil's Verbatim "Merhaba," Personal Letter FIRST + Modern Floating Glass Arrow Keys */
+  /* Opening Screen: Ultra-Silky Apple Setup Choreography — Centered Luminous "Merhaba," -> Smooth Lift -> Unified Liquid Letter Reveal */
   .intro-letter-wrap {
     max-width: 710px; width: 100%;
     display: flex; flex-direction: column;
     text-align: left;
   }
   .intro-hello {
+    position: relative;
+    display: inline-block;
+    align-self: flex-start;
+    transform-origin: center center;
     font-family: var(--fraunces); font-optical-sizing: auto;
-    font-size: clamp(44px, 4.6vw, 64px);
+    font-size: clamp(46px, 4.8vw, 66px);
     font-weight: 330; font-style: italic;
-    letter-spacing: -0.028em; line-height: 1.06;
-    background: linear-gradient(108deg, rgba(255,255,255,0.94) 0%, #ffffff 45%, #f4dfc4 56%, rgba(255,255,255,0.94) 72%);
-    background-size: 200% 100%;
+    letter-spacing: -0.028em; line-height: 1.08;
+    background: linear-gradient(
+      105deg,
+      rgba(255, 255, 255, 0.74) 0%,
+      rgba(255, 255, 255, 0.94) 34%,
+      #fff8eb 47%,
+      #ffffff 52%,
+      #f6ddb4 58%,
+      rgba(255, 255, 255, 0.88) 72%,
+      rgba(255, 255, 255, 0.76) 100%
+    );
+    background-size: 260% 100%;
+    background-position: 110% 50%;
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
     margin-bottom: 24px;
-    opacity: 0; transform: translate3d(0, 14px, 0);
-    transition: opacity 0.95s var(--ease-velvet) 0.08s, transform 1.0s var(--ease-velvet) 0.08s;
+    opacity: 0;
+    transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.44);
+    filter: drop-shadow(0 0 0px rgba(255, 236, 200, 0));
+    will-change: transform, opacity, filter, background-position;
   }
-  .app.booted.intro-open .intro-hello { opacity: 1; transform: translate3d(0, 0, 0); }
+  .app.booted.intro-open .intro-hello {
+    animation:
+      helloEntrance 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.10s forwards,
+      helloShine 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards,
+      helloLift 1.05s cubic-bezier(0.19, 1, 0.22, 1) 1.55s forwards,
+      helloIdleGlow 5.5s ease-in-out 2.8s infinite alternate;
+  }
+  .app.instant .intro-hello {
+    animation: none;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    background-position: 50% 50%;
+    filter: drop-shadow(0 0 26px rgba(255, 234, 198, 0.32));
+  }
+  @keyframes helloEntrance {
+    0%   { opacity: 0; transform: translate3d(calc(min(355px, 44vw) - 50%), 148px, 0) scale(1.38); }
+    100% { opacity: 1; transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.44); }
+  }
+  @keyframes helloShine {
+    0%   { background-position: 110% 50%; filter: drop-shadow(0 0 8px rgba(255, 234, 198, 0.14)); }
+    52%  { background-position: 46% 50%;  filter: drop-shadow(0 0 42px rgba(255, 238, 204, 0.64)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.46)); }
+    100% { background-position: 24% 50%;  filter: drop-shadow(0 0 24px rgba(255, 234, 198, 0.34)); }
+  }
+  @keyframes helloLift {
+    0%   { transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.44); }
+    100% { transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes helloIdleGlow {
+    0%   { background-position: 24% 50%; filter: drop-shadow(0 0 20px rgba(255, 234, 198, 0.26)); }
+    100% { background-position: 62% 50%; filter: drop-shadow(0 0 32px rgba(255, 238, 206, 0.44)); }
+  }
 
+  /* Unified silky curtain reveal — zero choppy chunking or "ping" stutter */
+  .intro-prose-wrap {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition: opacity 1.15s cubic-bezier(0.19, 1, 0.22, 1) 1.92s, transform 1.25s cubic-bezier(0.19, 1, 0.22, 1) 1.92s;
+    will-change: opacity, transform;
+  }
+  .app.booted.intro-open .intro-prose-wrap {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
   .intro-prose {
     font-family: var(--sans);
     font-size: clamp(16px, 1.24vw, 18.5px);
     font-weight: 350; line-height: 1.84; letter-spacing: -0.008em;
     color: rgba(245, 245, 247, 0.88);
     text-wrap: pretty;
-    opacity: 0; transform: translate3d(0, 12px, 0);
-    transition: opacity 1.0s var(--ease-velvet) 0.28s, transform 1.05s var(--ease-velvet) 0.28s;
   }
-  .app.booted.intro-open .intro-prose { opacity: 1; transform: translate3d(0, 0, 0); }
 
   .intro-nav-prompt {
     margin-top: 38px; padding-top: 26px;
     border-top: 1px solid rgba(255, 255, 255, 0.09);
     display: flex; align-items: center; gap: 20px;
-    opacity: 0; transform: translate3d(0, 10px, 0);
-    transition: opacity 0.95s var(--ease) 0.56s, transform 1.0s var(--ease) 0.56s;
+    opacity: 0; transform: translate3d(0, 12px, 0);
+    transition: opacity 1.05s cubic-bezier(0.19, 1, 0.22, 1) 2.38s, transform 1.15s cubic-bezier(0.19, 1, 0.22, 1) 2.38s;
   }
   .app.booted.intro-open .intro-nav-prompt { opacity: 1; transform: translate3d(0, 0, 0); }
 
@@ -1184,7 +1238,9 @@
     <div class="gate gate-intro" id="gate-intro">
       <div class="intro-letter-wrap">
         <h1 class="intro-hello">Merhaba,</h1>
-        <p class="intro-prose" id="intro-prose">Fikir ağacıma hoş geldin. Kendimi bildim bileli yazmayı ve yazdıklarımı paylaşmayı seven bir insanım. Bu zamana kadar önce Discord'daki felsefe ve kitap sunucularında, sonrasında Reddit'te, en sonunda da Medium'da yazılarımı paylaştım. Yıllar sonra yazmaktan çok "kendimi ifade etme" kavramına yakın olduğumu fark ettim. Hatta yabancı bir dilde bile kendimi "Celilce" ifade edebildiğimi gördüm. Burada sana göstermek istediğim şey; bilgilerden ya da yakaladığım detaylardan ziyade, olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim. Ben bana benzeyen insanların içeriklerini, sanatlarını gördüğümde kıpır kıpır oluyorum; dilerim aynı etkiyi ben de muhataplarında bırakabilirim.</p>
+        <div class="intro-prose-wrap">
+          <p class="intro-prose" id="intro-prose">Fikir ağacıma hoş geldin. Kendimi bildim bileli yazmayı ve yazdıklarımı paylaşmayı seven bir insanım. Bu zamana kadar önce Discord'daki felsefe ve kitap sunucularında, sonrasında Reddit'te, en sonunda da Medium'da yazılarımı paylaştım. Yıllar sonra yazmaktan çok "kendimi ifade etme" kavramına yakın olduğumu fark ettim. Hatta yabancı bir dilde bile kendimi "Celilce" ifade edebildiğimi gördüm. Burada sana göstermek istediğim şey; bilgilerden ya da yakaladığım detaylardan ziyade, olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim. Ben bana benzeyen insanların içeriklerini, sanatlarını gördüğümde kıpır kıpır oluyorum; dilerim aynı etkiyi ben de muhataplarında bırakabilirim.</p>
+        </div>
         <div class="intro-nav-prompt">
           <div class="mac-kbd" id="intro-kbd" aria-label="Yön tuşları">
             <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
@@ -1224,14 +1280,13 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-/* ======================= PURE SINGLE-TRACK AUDIO ENGINE (ZERO LEAK, ZERO SYNTH BEEPS) ======================= */
+/* ======================= PURE SINGLE-TRACK AUDIO ENGINE (SILENT INTRO, WHISPER-SOFT SNOWFALL, ISOLATED YAZILAR) ======================= */
 const SoundEngine = (() => {
   const AUDIO = {
-    intro: 'assets/audio/intro.mp3',   // Hitman: Blood Money — Amb Zone (Intro only)
-    snow:  'assets/audio/snow.mp3'     // Øneheart x Reidenshi — Snowfall Slowed (Alıntılar only)
+    snow: 'assets/audio/snow.mp3'      // Øneheart x Reidenshi — Snowfall Slowed (Alıntılar only, whisper-soft velvet)
   };
-  let ctx = null, master = null, introGain = null, chillGain = null, chillLp = null;
-  let introSrc = null, chillSrc = null, started = false, muted = false, scene = 'man';
+  let ctx = null, master = null, chillGain = null, chillLp = null;
+  let chillSrc = null, started = false, muted = false, scene = 'intro';
   let writingActiveKey = null;
 
   const writingTracks = {
@@ -1248,24 +1303,17 @@ const SoundEngine = (() => {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0.85;
 
-    // Isolated Amb Zone bus -> master
-    introGain = ctx.createGain(); introGain.gain.value = 0.0001;
-    const introLp = ctx.createBiquadFilter(); introLp.type = 'lowpass'; introLp.frequency.value = 2300; introLp.Q.value = 0.5;
-    introLp.connect(introGain);
-    introGain.connect(master);
-    introGain._lp = introLp;
-
-    // Isolated Snowfall bus (reverb strictly INSIDE chillGain so ZERO sound ever leaks to master when stopped!)
+    // Isolated Snowfall bus (reverb strictly INSIDE chillGain so ZERO audio ever leaks to master!)
     chillGain = ctx.createGain(); chillGain.gain.value = 0.0001;
-    chillLp = ctx.createBiquadFilter(); chillLp.type = 'lowpass'; chillLp.frequency.value = 1650; chillLp.Q.value = 0.6;
+    chillLp = ctx.createBiquadFilter(); chillLp.type = 'lowpass'; chillLp.frequency.value = 1600; chillLp.Q.value = 0.55;
     const chillRev = ctx.createConvolver();
-    const sr = ctx.sampleRate, len = Math.floor(sr * 2.4), imp = ctx.createBuffer(2, len, sr);
+    const sr = ctx.sampleRate, len = Math.floor(sr * 2.2), imp = ctx.createBuffer(2, len, sr);
     for (let c = 0; c < 2; c++) {
       const d = imp.getChannelData(c);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.9);
     }
     chillRev.buffer = imp;
-    const chillWet = ctx.createGain(); chillWet.gain.value = 0.22;
+    const chillWet = ctx.createGain(); chillWet.gain.value = 0.18;
     chillLp.connect(chillGain);
     chillLp.connect(chillRev);
     chillRev.connect(chillWet);
@@ -1310,28 +1358,11 @@ const SoundEngine = (() => {
   }
   requestAnimationFrame(writingFadeLoop);
 
-  function ensureIntro() {
-    if (!ctx || muted || scene !== 'man') return;
-    loadBuf('intro').then(buf => {
-      if (muted || scene !== 'man') return;
-      if (!introSrc) {
-        introSrc = ctx.createBufferSource(); introSrc.buffer = buf; introSrc.loop = true; introSrc.playbackRate.value = 0.93;
-        introSrc.connect(introGain._lp); introSrc.start(0);
-      }
-      ramp(introGain.gain, 0.115, 1.8);
-    }).catch(() => {});
-  }
-  function stopIntro() {
-    if (!ctx || !introGain) return;
-    ramp(introGain.gain, 0.0001, 0.85);
-    const old = introSrc; introSrc = null;
-    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 950);
-  }
   function stopChill() {
     if (!ctx || !chillGain) return;
-    ramp(chillGain.gain, 0.0001, 0.65);
+    ramp(chillGain.gain, 0.0001, 0.6);
     const old = chillSrc; chillSrc = null;
-    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 750);
+    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 700);
   }
   function ensureChill() {
     if (!ctx || muted) return;
@@ -1339,16 +1370,16 @@ const SoundEngine = (() => {
       stopChill();
       return;
     }
-    const targetGain = scene === 'read' ? 0.08 : 0.115;
-    const targetLp = scene === 'read' ? 920 : 1700;
+    const targetGain = scene === 'read' ? 0.072 : 0.098;
+    const targetLp = scene === 'read' ? 920 : 1600;
     loadBuf('snow').then(buf => {
       if (muted || (scene !== 'in' && scene !== 'read')) return;
       if (!chillSrc) {
-        chillSrc = ctx.createBufferSource(); chillSrc.buffer = buf; chillSrc.loop = true; chillSrc.playbackRate.value = 0.96;
+        chillSrc = ctx.createBufferSource(); chillSrc.buffer = buf; chillSrc.loop = true; chillSrc.playbackRate.value = 0.98;
         chillSrc.connect(chillLp); chillSrc.start(0);
       }
-      ramp(chillGain.gain, targetGain, 1.4);
-      ramp(chillLp.frequency, targetLp, 0.9);
+      ramp(chillGain.gain, targetGain, 2.2);
+      ramp(chillLp.frequency, targetLp, 1.0);
     }).catch(() => {});
   }
 
@@ -1363,20 +1394,14 @@ const SoundEngine = (() => {
       ensureCtx(); started = true;
       if (ctx.state === 'suspended') ctx.resume();
       if (muted) return;
-      if (scene === 'man') { stopChill(); ensureIntro(); setTimeout(() => { loadBuf('snow').catch(() => {}); }, 800); }
-      else if (scene === 'in' || scene === 'read') { stopIntro(); ensureChill(); }
-      else { stopIntro(); stopChill(); }
+      if (scene === 'in' || scene === 'read') ensureChill();
+      else stopChill();
     },
     setScene(st) {
       scene = st;
       if (!ctx || muted) return;
-      if (scene === 'man') { stopChill(); ensureIntro(); }
-      else if (scene === 'in' || scene === 'read') { stopIntro(); ensureChill(); }
-      else {
-        // Writings mode: hard-stop both Amb Zone and Snowfall so ZERO overlap occurs!
-        stopIntro();
-        stopChill();
-      }
+      if (scene === 'in' || scene === 'read') ensureChill();
+      else stopChill();
     },
     setTrack(key) {
       if (writingTracks[key]) {
@@ -1384,7 +1409,6 @@ const SoundEngine = (() => {
         if (started && !muted && (scene === 'writings' || scene === 'writings-read')) writingTracks[key].el.play().catch(() => {});
       }
     },
-    // Silent tactile API (zero harsh synth beeps on arrow keys or clicks)
     tick() {},
     hover() {},
     tab() {},
@@ -1869,11 +1893,11 @@ const Particles = (() => {
     if (gateTransitioning || !app.classList.contains('intro-open')) return;
     gateTransitioning = true;
     if (keyName) flashKeys(keyName);
-    const nextScene = (initialTarget && initialTarget.tab === 'writings') ? 'writings' : 'in';
-    SoundEngine.setScene(nextScene);
+    SoundEngine.setScene('in');
     SoundEngine.start();
     setTimeout(() => {
-      enterApp(initialTarget);
+      // ALWAYS enter the main Alıntılar home screen (Quote 1), never jump straight to Yazılar
+      enterApp({ tab: 'quotes', idx: 0, openMonograph: false });
       setTimeout(() => { gateTransitioning = false; }, 320);
     }, 150);
   }
@@ -1928,7 +1952,7 @@ const Particles = (() => {
     openMonograph();
   });
 
-  /* Smooth MacBook trackpad / scroll-wheel gliding */
+  /* Smooth MacBook trackpad / scroll-wheel gliding (advances seamlessly from last Quote into Yazılar!) */
   window.addEventListener('wheel', e => {
     if (!app.classList.contains('in') || app.classList.contains('monograph-open')) return;
     const mag = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
@@ -1936,8 +1960,21 @@ const Particles = (() => {
     const now = performance.now();
     if (now - wheelLock < 420) return;
     wheelLock = now;
-    if (curTab === 'quotes') focusQuote(quoteIdx + (mag > 0 ? 1 : -1), true, true);
-    else focusWriting(writingIdx + (mag > 0 ? 1 : -1), true);
+    if (curTab === 'quotes') {
+      if (mag > 0 && quoteIdx === QUOTES.length - 1) {
+        writingIdx = 0;
+        switchTab('writings', true);
+      } else {
+        focusQuote(quoteIdx + (mag > 0 ? 1 : -1), true, true);
+      }
+    } else {
+      if (mag < 0 && writingIdx === 0) {
+        quoteIdx = QUOTES.length - 1;
+        switchTab('quotes', true);
+      } else {
+        focusWriting(writingIdx + (mag > 0 ? 1 : -1), true);
+      }
+    }
   }, { passive: true });
 
   btnMute.addEventListener('click', () => {
@@ -1956,8 +1993,7 @@ const Particles = (() => {
   });
 
   const unlockOnce = () => {
-    if (app.classList.contains('intro-open')) { SoundEngine.setScene('man'); SoundEngine.start(); }
-    else if (app.classList.contains('in')) SoundEngine.start();
+    if (app.classList.contains('in')) SoundEngine.start();
     window.removeEventListener('pointerdown', unlockOnce);
     window.removeEventListener('keydown', unlockOnce);
   };
@@ -1983,13 +2019,40 @@ const Particles = (() => {
     if (e.key === 'Tab') { e.preventDefault(); switchTab(curTab === 'quotes' ? 'writings' : 'quotes', true); return; }
 
     if (curTab === 'quotes') {
-      if (e.key === 'ArrowRight') { e.preventDefault(); focusQuote(quoteIdx + 1, true, true); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); focusQuote(quoteIdx - 1, true, true); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMonograph(); }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        if (quoteIdx === QUOTES.length - 1) {
+          writingIdx = 0;
+          switchTab('writings', true);
+        } else {
+          focusQuote(quoteIdx + 1, true, true);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        focusQuote(quoteIdx - 1, true, true);
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMonograph();
+      }
     } else {
-      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); focusWriting(writingIdx + 1, true); }
-      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); focusWriting(writingIdx - 1, true); }
-      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openMonograph(); }
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        focusWriting(writingIdx + 1, true);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        focusWriting(writingIdx - 1, true);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        if (writingIdx === 0) {
+          quoteIdx = QUOTES.length - 1;
+          switchTab('quotes', true);
+        } else {
+          focusWriting(writingIdx - 1, true);
+        }
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openMonograph();
+      }
     }
   });
 
