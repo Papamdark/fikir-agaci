@@ -18,8 +18,8 @@ window.FA_LEAVES = [
   {
     id: "1",
     img: "assets/glass/01-gul.jpg",
-    scene: "assets/scenes/01-lebowski.jpg?v=4",
-    video: "assets/videos/01-lebowski-tr.mp4?v=4",
+    scene: "assets/scenes/01-lebowski.jpg?v=5",
+    video: "assets/videos/01-lebowski-tr.mp4?v=5",
     fit: "cover",
     focal: "50% 42%",
     titleStyle: "editorial",
@@ -68,7 +68,7 @@ window.FA_LEAVES = [
   {
     id: "2",
     img: "assets/glass/02-kelebek.jpg",
-    scene: "assets/scenes/02-kelebek.jpg",
+    scene: "assets/scenes/02-kelebek.jpg?v=2",
     video: "assets/videos/02-kelebek-loop.mp4",
     fit: "cover",
     focal: "55% 48%",
@@ -168,7 +168,7 @@ window.FA_LEAVES = [
   {
     id: "4",
     img: "assets/glass/04-cicek.jpg",
-    scene: "assets/scenes/04-barnyard.jpg",
+    scene: "assets/scenes/04-barnyard.jpg?v=2",
     video: "assets/videos/04-barnyard-stars.mp4",
     fit: "cover",
     focal: "54% 38%",

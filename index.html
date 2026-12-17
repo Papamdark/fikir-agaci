@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;1,400&family=Cinzel:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Oswald:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Syne:wght@700;800&display=swap&subset=latin,latin-ext" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/scenes/01-lebowski.jpg?v=4" />
+<link rel="preload" as="image" href="assets/scenes/01-lebowski.jpg?v=5" />
 <style>
   :root {
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
@@ -252,74 +252,60 @@
     opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto;
   }
 
-  /* Independent Soft-Frosted Premium Glass Navigation Buttons */
+  /* Modern 2026 Zero-Bevel Flat-Matte Navigation Tabs (zero 2016 Aqua gloss/capsule!) */
   .tabs {
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 4px;
   }
   .tab {
     position: relative;
-    height: 36px; padding: 0 20px;
-    border-radius: 999px;
+    height: 34px; padding: 0 15px;
+    border-radius: 8px;
     font-family: var(--sans);
-    font-size: 13px; font-weight: 450; letter-spacing: 0.008em;
-    color: rgba(245, 245, 247, 0.50);
-    background: rgba(255, 255, 255, 0.032);
-    border: 1px solid rgba(255, 255, 255, 0.055);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(24px) saturate(145%);
-    -webkit-backdrop-filter: blur(24px) saturate(145%);
+    font-size: 13.5px; font-weight: 450; letter-spacing: -0.01em;
+    color: rgba(245, 245, 247, 0.44);
+    background: transparent;
+    border: 1px solid transparent;
     transition:
-      color 0.36s var(--ease),
-      background 0.38s var(--ease),
-      border-color 0.38s var(--ease),
-      box-shadow 0.44s var(--ease),
-      transform 0.28s var(--ease-spring);
+      color 0.28s var(--ease),
+      background 0.28s var(--ease),
+      border-color 0.28s var(--ease);
   }
   .tab:hover {
-    color: rgba(245, 245, 247, 0.90);
-    background: rgba(255, 255, 255, 0.075);
-    border-color: rgba(255, 255, 255, 0.13);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px -12px rgba(0, 0, 0, 0.65);
-    transform: translateY(-1px);
+    color: rgba(245, 245, 247, 0.86);
+    background: rgba(255, 255, 255, 0.045);
   }
-  .tab:active { transform: scale(0.96); }
   .tab.is-active {
     color: #ffffff; font-weight: 500;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.145) 0%, rgba(255, 255, 255, 0.065) 100%);
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.24),
-      0 10px 28px -12px rgba(0, 0, 0, 0.72),
-      0 0 28px -14px var(--accent-glow);
+    background: rgba(255, 255, 255, 0.085);
+    border-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
   }
 
-  /* Right utility triad: Letterboxd · 1000Kitap · Sound (identical 36x36 ultra-transparent smoked glass circles) */
+  /* Right utility triad: Letterboxd · 1000Kitap · Sound (flat modern matte circles, zero gloss bevel) */
   .top-tools {
-    display: inline-flex; align-items: center; gap: 10px;
+    display: inline-flex; align-items: center; gap: 8px;
   }
   .glass-icon-btn {
     position: relative;
-    width: 36px; height: 36px; border-radius: 50%;
+    width: 34px; height: 34px; border-radius: 50%;
     display: inline-grid; place-items: center;
-    color: rgba(245, 245, 247, 0.86);
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 22px -10px rgba(0, 0, 0, 0.68);
-    backdrop-filter: blur(18px) saturate(145%);
-    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    color: rgba(245, 245, 247, 0.82);
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     transition:
-      color 0.3s ease,
-      border-color 0.32s ease,
-      background 0.32s ease,
-      box-shadow 0.34s var(--ease),
-      transform 0.28s var(--ease-spring);
+      color 0.26s ease,
+      border-color 0.26s ease,
+      background 0.26s ease,
+      transform 0.24s var(--ease-spring);
   }
   .glass-icon-btn:hover {
     color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.26);
-    background: rgba(255, 255, 255, 0.09);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 26px -8px rgba(0, 0, 0, 0.82);
-    transform: translateY(-1px) scale(1.06);
+    border-color: rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateY(-1px);
   }
   .glass-icon-btn:active { transform: scale(0.95); }
 
@@ -481,50 +467,34 @@
     display: flex; align-items: center;
   }
 
-  /* Soft-Frosted Apple Liquid Glass Trigger ("Oku ->", zero harsh outline ring) */
+  /* Modern 2026 Zero-Bevel Flat-Matte Trigger ("Oku ->") */
   .cta-glass {
     position: relative; overflow: hidden;
-    display: inline-flex; align-items: center; gap: 9px;
-    height: 38px; padding: 0 21px; border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.115) 0%, rgba(255, 255, 255, 0.048) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.20),
-      0 12px 32px -12px rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(24px) saturate(150%);
-    -webkit-backdrop-filter: blur(24px) saturate(150%);
-    font-size: 13px; font-weight: 450; letter-spacing: 0.012em;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 36px; padding: 0 18px; border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    font-size: 13px; font-weight: 450; letter-spacing: -0.005em;
     color: rgba(255, 255, 255, 0.90);
     transition:
-      color 0.3s ease,
-      background 0.36s var(--ease),
-      border-color 0.36s var(--ease),
-      box-shadow 0.4s var(--ease),
-      transform 0.26s var(--ease-spring);
+      color 0.26s ease,
+      background 0.28s var(--ease),
+      border-color 0.28s var(--ease),
+      transform 0.24s var(--ease-spring);
     will-change: transform;
   }
-  .cta-glass::before {
-    content: ""; position: absolute; inset: 0;
-    background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.16) 50%, transparent 78%);
-    transform: translateX(-115%);
-    transition: transform 0.76s var(--ease);
-    pointer-events: none;
-  }
-  .cta-glass:hover::before { transform: translateX(115%); }
   .cta-glass:hover {
     color: #ffffff;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.08) 100%);
-    border-color: rgba(255, 255, 255, 0.22);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.30),
-      0 14px 36px -10px rgba(0, 0, 0, 0.86),
-      0 0 28px -12px var(--accent-glow);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.18);
   }
   .cta-glass:active { transform: scale(0.96) !important; }
   .cta-glass svg {
-    width: 13.5px; height: 13.5px; stroke: rgba(255, 255, 255, 0.64); fill: none;
+    width: 13px; height: 13px; stroke: rgba(255, 255, 255, 0.62); fill: none;
     stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
-    transition: transform 0.32s var(--ease), stroke 0.32s ease;
+    transition: transform 0.28s var(--ease), stroke 0.26s ease;
   }
   .cta-glass:hover svg { transform: translateX(3px); stroke: #ffffff; }
 
@@ -954,52 +924,46 @@
     transition: opacity 0.92s var(--ease-velvet) 0.14s, transform 0.98s var(--ease-velvet) 0.14s, visibility 0s;
   }
 
-  /* Gate 1: Original Sculptural "Merhaba" + MacBook Arrow Keycap Cluster (zero clutter, zero English, zero "Başla") */
-  .intro-inner {
-    display: flex; flex-direction: column; align-items: center;
-    text-align: center; width: 100%; max-width: 680px;
+  /* Opening Screen: Celil's Verbatim "Merhaba," Personal Letter FIRST + Modern Floating Glass Arrow Keys */
+  .intro-letter-wrap {
+    max-width: 710px; width: 100%;
+    display: flex; flex-direction: column;
+    text-align: left;
   }
-  .merhaba-word {
-    position: relative;
+  .intro-hello {
     font-family: var(--fraunces); font-optical-sizing: auto;
-    font-size: clamp(72px, 8.2vw, 122px);
-    font-weight: 300; font-style: italic;
-    letter-spacing: -0.036em; line-height: 1.04;
-    background: linear-gradient(108deg, rgba(255,255,255,0.92) 0%, #ffffff 42%, #f4dfc4 52%, rgba(255,255,255,0.94) 64%, rgba(232,226,246,0.92) 100%);
-    background-size: 220% 100%;
+    font-size: clamp(44px, 4.6vw, 64px);
+    font-weight: 330; font-style: italic;
+    letter-spacing: -0.028em; line-height: 1.06;
+    background: linear-gradient(108deg, rgba(255,255,255,0.94) 0%, #ffffff 45%, #f4dfc4 56%, rgba(255,255,255,0.94) 72%);
+    background-size: 200% 100%;
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 18px 46px rgba(0, 0, 0, 0.55));
-    clip-path: inset(0 100% 0 0);
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    margin-bottom: 24px;
+    opacity: 0; transform: translate3d(0, 14px, 0);
+    transition: opacity 0.95s var(--ease-velvet) 0.08s, transform 1.0s var(--ease-velvet) 0.08s;
   }
-  .app.booted .merhaba-word {
-    animation:
-      merhabaUnveil 1.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards,
-      merhabaShimmer 7.5s ease-in-out 1.8s infinite alternate;
+  .app.booted.intro-open .intro-hello { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  .intro-prose {
+    font-family: var(--sans);
+    font-size: clamp(16px, 1.24vw, 18.5px);
+    font-weight: 350; line-height: 1.84; letter-spacing: -0.008em;
+    color: rgba(245, 245, 247, 0.88);
+    text-wrap: pretty;
+    opacity: 0; transform: translate3d(0, 12px, 0);
+    transition: opacity 1.0s var(--ease-velvet) 0.28s, transform 1.05s var(--ease-velvet) 0.28s;
   }
-  .app.instant .merhaba-word {
-    animation: none;
-    clip-path: inset(0 0% 0 0);
-    opacity: 1; transform: none;
-  }
-  @keyframes merhabaUnveil {
-    0%   { clip-path: inset(0 100% 0 0); opacity: 0.2; transform: translate3d(0, 14px, 0); }
-    100% { clip-path: inset(0 0% 0 0);   opacity: 1;   transform: translate3d(0, 0, 0); }
-  }
-  @keyframes merhabaShimmer {
-    0%   { background-position: 0% 50%; }
-    100% { background-position: 100% 50%; }
-  }
+  .app.booted.intro-open .intro-prose { opacity: 1; transform: translate3d(0, 0, 0); }
 
   .intro-nav-prompt {
-    margin-top: 46px;
-    display: flex; flex-direction: column; align-items: center; gap: 18px;
+    margin-top: 38px; padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex; align-items: center; gap: 20px;
     opacity: 0; transform: translate3d(0, 10px, 0);
-    transition: opacity 1.0s var(--ease) 0.88s, transform 1.05s var(--ease) 0.88s;
+    transition: opacity 0.95s var(--ease) 0.56s, transform 1.0s var(--ease) 0.56s;
   }
-  .app.booted .intro-nav-prompt { opacity: 1; transform: translate3d(0, 0, 0); }
+  .app.booted.intro-open .intro-nav-prompt { opacity: 1; transform: translate3d(0, 0, 0); }
 
   /* Ultra-Modern Floating Translucent Glass Arrow Keycaps (zero clunky plastic bezel!) */
   .mac-kbd {
@@ -1216,10 +1180,11 @@
       <div class="silk-vignette"></div>
     </div>
 
-    <!-- Gate 1: Pure Original "Merhaba" + MacBook Arrow Keycap Trigger -->
+    <!-- Opening Screen: Celil's Verbatim Personal Letter FIRST + Modern Floating Glass Arrow Keys -->
     <div class="gate gate-intro" id="gate-intro">
-      <div class="intro-inner">
-        <h1 class="merhaba-word">Merhaba</h1>
+      <div class="intro-letter-wrap">
+        <h1 class="intro-hello">Merhaba,</h1>
+        <p class="intro-prose" id="intro-prose">Fikir ağacıma hoş geldin. Kendimi bildim bileli yazmayı ve yazdıklarımı paylaşmayı seven bir insanım. Bu zamana kadar önce Discord'daki felsefe ve kitap sunucularında, sonrasında Reddit'te, en sonunda da Medium'da yazılarımı paylaştım. Yıllar sonra yazmaktan çok "kendimi ifade etme" kavramına yakın olduğumu fark ettim. Hatta yabancı bir dilde bile kendimi "Celilce" ifade edebildiğimi gördüm. Burada sana göstermek istediğim şey; bilgilerden ya da yakaladığım detaylardan ziyade, olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim. Ben bana benzeyen insanların içeriklerini, sanatlarını gördüğümde kıpır kıpır oluyorum; dilerim aynı etkiyi ben de muhataplarında bırakabilirim.</p>
         <div class="intro-nav-prompt">
           <div class="mac-kbd" id="intro-kbd" aria-label="Yön tuşları">
             <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
@@ -1231,32 +1196,9 @@
         </div>
       </div>
     </div>
-
-    <!-- Gate 2: Celil's Personal Greeting + Arrow Key Continuation -->
-    <div class="gate gate-manifesto" id="gate-manifesto">
-      <div class="mani-inner">
-        <h2 class="mani-greeting" id="mani-greeting">Merhaba,</h2>
-        <p class="mani-prose" id="mani-prose"></p>
-        <div class="mani-footer">
-          <div class="mani-keys-mini">
-            <div class="mac-kbd" id="mani-kbd" aria-label="Yön tuşları">
-              <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
-              <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></button>
-              <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
-              <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
-            </div>
-            <span class="mac-keys-label">Devam etmek için yön tuşlarına basın.</span>
-          </div>
-          <button type="button" class="mani-enter" id="btn-enter">
-            <span>İçeri Gir</span>
-            <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
   </div>
 
-<script src="leaves.js?v=13"></script>
+<script src="leaves.js?v=14"></script>
 <script>
 "use strict";
 
@@ -1282,56 +1224,52 @@ function hexToRgba(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
-/* ======================= CINEMATIC AUDIO ENGINE (COSMIC SPACESHIP CHORD + AMB ZONE + SNOWFALL + YAZILAR) ======================= */
+/* ======================= PURE SINGLE-TRACK AUDIO ENGINE (ZERO LEAK, ZERO SYNTH BEEPS) ======================= */
 const SoundEngine = (() => {
   const AUDIO = {
-    intro: 'assets/audio/intro.mp3',   // Hitman: Blood Money — Amb Zone
-    snow:  'assets/audio/snow.mp3',    // Øneheart x Reidenshi — Snowfall (Slowed)
-    myst:  'assets/audio/myst.mp3'     // Esrarengiz Pad
+    intro: 'assets/audio/intro.mp3',   // Hitman: Blood Money — Amb Zone (Intro only)
+    snow:  'assets/audio/snow.mp3'     // Øneheart x Reidenshi — Snowfall Slowed (Alıntılar only)
   };
-  let ctx = null, master = null, introGain = null, chillGain = null, chillLp = null, rev = null, revSend = null;
-  let introSrc = null, chillSrc = null, started = false, muted = false, scene = 'man', chimePlayed = false;
+  let ctx = null, master = null, introGain = null, chillGain = null, chillLp = null;
+  let introSrc = null, chillSrc = null, started = false, muted = false, scene = 'man';
   let writingActiveKey = null;
 
   const writingTracks = {
-    beach:      { el: new Audio('assets/audio/the_beach_climax.mp3'),          maxVol: 0.14 },
-    olumedogru: { el: new Audio('assets/audio/657_hayat_verdin_inst.mp3?v=6'), maxVol: 0.15 }
+    beach:      { el: new Audio('assets/audio/the_beach_climax.mp3'),          maxVol: 0.11 },
+    olumedogru: { el: new Audio('assets/audio/657_hayat_verdin_inst.mp3?v=6'), maxVol: 0.12 }
   };
   Object.values(writingTracks).forEach(t => { t.el.loop = true; t.el.volume = 0; t.el.preload = 'none'; });
 
   const bufP = {};
-  const NAV_FREQS = [329.63, 369.99, 392.0, 440.0, 493.88, 523.25];
 
   function ensureCtx() {
     if (ctx) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0.88;
+    master = ctx.createGain(); master.gain.value = 0.85;
 
-    // Lush 3.0s cathedral/spaceship impulse reverb
-    rev = ctx.createConvolver();
-    const sr = ctx.sampleRate, len = Math.floor(sr * 3.0), imp = ctx.createBuffer(2, len, sr);
-    for (let c = 0; c < 2; c++) {
-      const d = imp.getChannelData(c);
-      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.5);
-    }
-    rev.buffer = imp;
-    revSend = ctx.createGain(); revSend.gain.value = 0.36;
-    revSend.connect(rev); rev.connect(master);
-
-    // Amb Zone channel (open & clearly audible with soft warm air)
+    // Isolated Amb Zone bus -> master
     introGain = ctx.createGain(); introGain.gain.value = 0.0001;
-    const introLp = ctx.createBiquadFilter(); introLp.type = 'lowpass'; introLp.frequency.value = 3400; introLp.Q.value = 0.5;
+    const introLp = ctx.createBiquadFilter(); introLp.type = 'lowpass'; introLp.frequency.value = 2300; introLp.Q.value = 0.5;
     introLp.connect(introGain);
     introGain.connect(master);
     introGain._lp = introLp;
 
-    // Snowfall channel (Gece Camı reverb + low-pass softens in reading mode)
+    // Isolated Snowfall bus (reverb strictly INSIDE chillGain so ZERO sound ever leaks to master when stopped!)
     chillGain = ctx.createGain(); chillGain.gain.value = 0.0001;
-    chillLp = ctx.createBiquadFilter(); chillLp.type = 'lowpass'; chillLp.frequency.value = 1850; chillLp.Q.value = 0.6;
-    chillLp.connect(chillGain);
+    chillLp = ctx.createBiquadFilter(); chillLp.type = 'lowpass'; chillLp.frequency.value = 1650; chillLp.Q.value = 0.6;
+    const chillRev = ctx.createConvolver();
+    const sr = ctx.sampleRate, len = Math.floor(sr * 2.4), imp = ctx.createBuffer(2, len, sr);
+    for (let c = 0; c < 2; c++) {
+      const d = imp.getChannelData(c);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.8);
+    }
+    chillRev.buffer = imp;
     const chillWet = ctx.createGain(); chillWet.gain.value = 0.22;
-    chillLp.connect(rev); rev.connect(chillWet); chillWet.connect(chillGain);
+    chillLp.connect(chillGain);
+    chillLp.connect(chillRev);
+    chillRev.connect(chillWet);
+    chillWet.connect(chillGain);
     chillGain.connect(master);
 
     master.connect(ctx.destination);
@@ -1354,52 +1292,6 @@ const SoundEngine = (() => {
     param.exponentialRampToValueAtTime(to, now + sec);
   };
 
-  /* Lush Apple/Spaceship-inspired warm F# major cosmic bloom chord (triggers on entering Merhaba) */
-  function playCosmicBloom() {
-    if (!ctx || muted || chimePlayed) return;
-    chimePlayed = true;
-    const now = ctx.currentTime;
-    const bus = ctx.createGain();
-    bus.gain.setValueAtTime(0.0001, now);
-    bus.gain.exponentialRampToValueAtTime(0.24, now + 0.16);
-    bus.gain.exponentialRampToValueAtTime(0.11, now + 1.45);
-    bus.gain.exponentialRampToValueAtTime(0.0001, now + 4.4);
-
-    const flt = ctx.createBiquadFilter();
-    flt.type = 'lowpass';
-    flt.frequency.setValueAtTime(220, now);
-    flt.frequency.exponentialRampToValueAtTime(2600, now + 0.55);
-    flt.frequency.exponentialRampToValueAtTime(620, now + 3.8);
-    flt.Q.value = 0.9;
-
-    bus.connect(flt);
-    flt.connect(master);
-    flt.connect(revSend);
-
-    // Rich F# major spaceship harmonic chord (deep sub + warm fifth + luminous major third + airy octave)
-    const voices = [
-      { f: 46.25,  type: 'sine',     g: 0.42, det: 0 },
-      { f: 92.50,  type: 'triangle', g: 0.28, det: -4 },
-      { f: 92.50,  type: 'sawtooth', g: 0.10, det: 4 },
-      { f: 138.59, type: 'triangle', g: 0.22, det: -3 },
-      { f: 185.00, type: 'sine',     g: 0.24, det: 2 },
-      { f: 233.08, type: 'triangle', g: 0.16, det: -5 },
-      { f: 277.18, type: 'sine',     g: 0.14, det: 3 },
-      { f: 369.99, type: 'sine',     g: 0.09, det: 0 }
-    ];
-    voices.forEach(v => {
-      const osc = ctx.createOscillator();
-      const vg = ctx.createGain();
-      osc.type = v.type;
-      osc.frequency.setValueAtTime(v.f, now);
-      osc.detune.setValueAtTime(v.det, now);
-      vg.gain.value = v.g;
-      osc.connect(vg); vg.connect(bus);
-      osc.start(now);
-      osc.stop(now + 4.5);
-    });
-  }
-
   function writingFadeLoop() {
     requestAnimationFrame(writingFadeLoop);
     if (muted || !started || document.hidden) return;
@@ -1409,9 +1301,9 @@ const SoundEngine = (() => {
       if (inW && k === writingActiveKey) {
         if (t.el.paused) t.el.play().catch(() => {});
         const target = t.maxVol * scale;
-        if (Math.abs(t.el.volume - target) > 0.002) t.el.volume += (target - t.el.volume) * 0.045;
+        if (Math.abs(t.el.volume - target) > 0.002) t.el.volume += (target - t.el.volume) * 0.04;
       } else {
-        if (t.el.volume > 0.002) t.el.volume = Math.max(0, t.el.volume - 0.0045);
+        if (t.el.volume > 0.003) t.el.volume = Math.max(0, t.el.volume - 0.006);
         else if (!t.el.paused) { t.el.volume = 0; t.el.pause(); }
       }
     }
@@ -1423,44 +1315,41 @@ const SoundEngine = (() => {
     loadBuf('intro').then(buf => {
       if (muted || scene !== 'man') return;
       if (!introSrc) {
-        introSrc = ctx.createBufferSource(); introSrc.buffer = buf; introSrc.loop = true; introSrc.playbackRate.value = 0.94;
+        introSrc = ctx.createBufferSource(); introSrc.buffer = buf; introSrc.loop = true; introSrc.playbackRate.value = 0.93;
         introSrc.connect(introGain._lp); introSrc.start(0);
       }
-      ramp(introGain.gain, 0.21, 2.0);
+      ramp(introGain.gain, 0.115, 1.8);
     }).catch(() => {});
   }
   function stopIntro() {
     if (!ctx || !introGain) return;
-    ramp(introGain.gain, 0.0001, 1.5);
+    ramp(introGain.gain, 0.0001, 0.85);
     const old = introSrc; introSrc = null;
-    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 1600);
+    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 950);
+  }
+  function stopChill() {
+    if (!ctx || !chillGain) return;
+    ramp(chillGain.gain, 0.0001, 0.65);
+    const old = chillSrc; chillSrc = null;
+    if (old) setTimeout(() => { try { old.stop(); old.disconnect(); } catch (e) {} }, 750);
   }
   function ensureChill() {
-    if (!ctx || muted || scene === 'man') return;
-    if (scene === 'writings' || scene === 'writings-read') {
-      if (chillGain) ramp(chillGain.gain, 0.0001, 0.95);
+    if (!ctx || muted) return;
+    if (scene !== 'in' && scene !== 'read') {
+      stopChill();
       return;
     }
-    const targetGain = scene === 'read' ? 0.095 : 0.145;
-    const targetLp = scene === 'read' ? 940 : 1850;
+    const targetGain = scene === 'read' ? 0.08 : 0.115;
+    const targetLp = scene === 'read' ? 920 : 1700;
     loadBuf('snow').then(buf => {
-      if (muted || scene === 'man' || scene === 'writings' || scene === 'writings-read') return;
+      if (muted || (scene !== 'in' && scene !== 'read')) return;
       if (!chillSrc) {
         chillSrc = ctx.createBufferSource(); chillSrc.buffer = buf; chillSrc.loop = true; chillSrc.playbackRate.value = 0.96;
         chillSrc.connect(chillLp); chillSrc.start(0);
       }
-      ramp(chillGain.gain, targetGain, 1.6);
-      ramp(chillLp.frequency, targetLp, 0.95);
+      ramp(chillGain.gain, targetGain, 1.4);
+      ramp(chillLp.frequency, targetLp, 0.9);
     }).catch(() => {});
-  }
-  function tone(freq, dur, peak, delay = 0) {
-    if (!ctx || muted || !started) return;
-    const now = ctx.currentTime + delay, osc = ctx.createOscillator(), g = ctx.createGain();
-    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(peak, now + 0.018);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(g); g.connect(master); osc.start(now); osc.stop(now + dur + 0.03);
   }
 
   document.addEventListener('visibilitychange', () => {
@@ -1470,24 +1359,24 @@ const SoundEngine = (() => {
   });
 
   return {
-    start(withBloom = false) {
+    start() {
       ensureCtx(); started = true;
       if (ctx.state === 'suspended') ctx.resume();
       if (muted) return;
-      if (withBloom) playCosmicBloom();
-      if (scene === 'man') {
-        ensureIntro();
-        setTimeout(() => { loadBuf('snow').catch(() => {}); }, 900);
-      } else {
-        stopIntro();
-        ensureChill();
-      }
+      if (scene === 'man') { stopChill(); ensureIntro(); setTimeout(() => { loadBuf('snow').catch(() => {}); }, 800); }
+      else if (scene === 'in' || scene === 'read') { stopIntro(); ensureChill(); }
+      else { stopIntro(); stopChill(); }
     },
     setScene(st) {
       scene = st;
       if (!ctx || muted) return;
-      if (scene === 'man') { if (chillGain) ramp(chillGain.gain, 0.0001, 0.9); ensureIntro(); }
-      else { stopIntro(); ensureChill(); }
+      if (scene === 'man') { stopChill(); ensureIntro(); }
+      else if (scene === 'in' || scene === 'read') { stopIntro(); ensureChill(); }
+      else {
+        // Writings mode: hard-stop both Amb Zone and Snowfall so ZERO overlap occurs!
+        stopIntro();
+        stopChill();
+      }
     },
     setTrack(key) {
       if (writingTracks[key]) {
@@ -1495,11 +1384,12 @@ const SoundEngine = (() => {
         if (started && !muted && (scene === 'writings' || scene === 'writings-read')) writingTracks[key].el.play().catch(() => {});
       }
     },
-    tick(idx) { tone(NAV_FREQS[Math.abs(idx) % NAV_FREQS.length], 0.22, 0.006, 0); },
-    hover(idx) { tone(490 + idx * 55, 0.28, 0.005, 0); },
-    tab() { tone(440, 0.22, 0.0055, 0); tone(587.33, 0.28, 0.0045, 0.04); },
-    open() { tone(329.63, 0.36, 0.0065, 0); tone(493.88, 0.46, 0.005, 0.045); },
-    close() { tone(392.0, 0.28, 0.005, 0); tone(293.66, 0.34, 0.004, 0.035); },
+    // Silent tactile API (zero harsh synth beeps on arrow keys or clicks)
+    tick() {},
+    hover() {},
+    tab() {},
+    open() {},
+    close() {},
     toggleMute() {
       muted = !muted; ensureCtx();
       if (muted) { ramp(master.gain, 0.0001, 0.25); Object.values(writingTracks).forEach(t => t.el.pause()); }
@@ -1508,8 +1398,8 @@ const SoundEngine = (() => {
         const now = ctx.currentTime;
         master.gain.cancelScheduledValues(now);
         master.gain.setValueAtTime(0.0001, now);
-        master.gain.exponentialRampToValueAtTime(0.88, now + 0.4);
-        this.start(false);
+        master.gain.exponentialRampToValueAtTime(0.85, now + 0.4);
+        this.start();
         if ((scene === 'writings' || scene === 'writings-read') && writingActiveKey && writingTracks[writingActiveKey]) {
           writingTracks[writingActiveKey].el.play().catch(() => {});
         }
@@ -1605,10 +1495,6 @@ const Particles = (() => {
   const monoContent = $('#mono-content');
   const monoProgress = $('#mono-progress');
   const btnMonoClose = $('#btn-mono-close');
-
-  const maniGreeting = $('#mani-greeting');
-  const maniProse = $('#mani-prose');
-  const btnEnter = $('#btn-enter');
 
   let curTab = 'quotes';
   let quoteIdx = 0;
@@ -1835,7 +1721,7 @@ const Particles = (() => {
     const nextStyle = nextItem.titleStyle || 'editorial';
     const nextFont = TITLE_FONT_MAP[nextStyle] || 'Georgia, serif';
     const nextMedia = nextItem.scene || nextItem.media || nextItem.img;
-    const nextFocal = nextItem.fit === 'portrait-right' ? '50% 18%' : (nextItem.focal || '50% 40%');
+    const nextFocal = nextItem.fit === 'portrait-right' ? '50% 18%' : (nextItem.fit === 'cartoon-right' ? '50% 24%' : (nextItem.focal || '50% 40%'));
 
     let heroBlock = '', bodyBlock = '', nextTitle = '';
     if (curTab === 'quotes') {
@@ -1865,7 +1751,7 @@ const Particles = (() => {
 
     monoContent.innerHTML = `
       <header class="mono-hero">
-        <div class="mono-hero-media">${buildMediaMarkup(item, false)}</div>
+        <div class="mono-hero-media">${buildMediaMarkup(item.id === '1' ? { ...item, video: null } : item, false)}</div>
         <div class="mono-hero-shade"></div>
         <div class="mono-hero-inner">${heroBlock}</div>
       </header>
@@ -1983,23 +1869,18 @@ const Particles = (() => {
     if (gateTransitioning || !app.classList.contains('intro-open')) return;
     gateTransitioning = true;
     if (keyName) flashKeys(keyName);
-    SoundEngine.setScene('man');
-    SoundEngine.start(true); // Fires cosmic spaceship bloom + Amb Zone (intro.mp3)
+    const nextScene = (initialTarget && initialTarget.tab === 'writings') ? 'writings' : 'in';
+    SoundEngine.setScene(nextScene);
+    SoundEngine.start();
     setTimeout(() => {
-      if (initialTarget) {
-        enterApp(initialTarget);
-      } else {
-        app.classList.remove('intro-open');
-        app.classList.add('manifesto-open');
-      }
-      setTimeout(() => { gateTransitioning = false; }, 380);
-    }, 160);
+      enterApp(initialTarget);
+      setTimeout(() => { gateTransitioning = false; }, 320);
+    }, 150);
   }
 
   function enterApp(target) {
     app.classList.remove('intro-open', 'manifesto-open');
     app.classList.add('in');
-    requestAnimationFrame(() => syncTabPill());
     if (target) {
       switchTab(target.tab, false);
       if (target.tab === 'quotes') focusQuote(target.idx, false, false);
@@ -2068,21 +1949,15 @@ const Particles = (() => {
       : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
   });
 
-  /* Clicking any on-screen MacBook keycap on Gate 1 or Gate 2 works seamlessly too */
+  /* Clicking any floating glass arrow keycap enters cleanly; clicking text gently unlocks Amb Zone while reading */
   $('#intro-kbd').addEventListener('click', e => {
     const k = e.target.closest('.mac-key');
     advanceFromIntro(k ? k.dataset.key : 'ArrowRight');
   });
-  $('#mani-kbd').addEventListener('click', e => {
-    const k = e.target.closest('.mac-key');
-    if (k) flashKeys(k.dataset.key);
-    SoundEngine.tick(4);
-    setTimeout(() => enterApp(null), 150);
-  });
-  btnEnter.addEventListener('click', () => enterApp(null));
 
   const unlockOnce = () => {
-    if (app.classList.contains('in')) SoundEngine.start(false);
+    if (app.classList.contains('intro-open')) { SoundEngine.setScene('man'); SoundEngine.start(); }
+    else if (app.classList.contains('in')) SoundEngine.start();
     window.removeEventListener('pointerdown', unlockOnce);
     window.removeEventListener('keydown', unlockOnce);
   };
@@ -2095,17 +1970,6 @@ const Particles = (() => {
       if (ARROWS.includes(e.key) || e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         advanceFromIntro(ARROWS.includes(e.key) ? e.key : 'ArrowRight');
-      }
-      return;
-    }
-    if (app.classList.contains('manifesto-open')) {
-      if (ARROWS.includes(e.key) || e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        if (gateTransitioning) return;
-        gateTransitioning = true;
-        flashKeys(ARROWS.includes(e.key) ? e.key : 'ArrowRight');
-        SoundEngine.tick(4);
-        setTimeout(() => { enterApp(null); gateTransitioning = false; }, 160);
       }
       return;
     }
@@ -2141,18 +2005,15 @@ const Particles = (() => {
   });
 
   /* ---- Boot ---- */
-  maniGreeting.textContent = MANI.greeting || 'Merhaba,';
-  maniProse.textContent = MANI.body || '';
   renderChapters();
   renderQuoteHero(false);
   renderWritingsList();
   applyTheme();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncTabPill);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => syncWritingGlide(true));
 
   if (directMode) {
     app.classList.add('instant');
     if (params.get('view') === 'intro') app.classList.add('booted');
-    else if (params.get('view') === 'manifesto') { app.classList.remove('intro-open'); app.classList.add('manifesto-open', 'booted'); }
     else {
       app.classList.add('booted');
       enterApp(initialTarget || {
@@ -2161,9 +2022,9 @@ const Particles = (() => {
         openMonograph: params.get('open') === '1'
       });
     }
-    requestAnimationFrame(() => { syncTabPill(); syncWritingGlide(); });
+    requestAnimationFrame(() => syncWritingGlide(true));
   } else {
-    requestAnimationFrame(() => requestAnimationFrame(() => { app.classList.add('booted'); syncTabPill(); }));
+    requestAnimationFrame(() => requestAnimationFrame(() => app.classList.add('booted')));
   }
 })();
 </script>
