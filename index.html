@@ -858,29 +858,28 @@
     opacity: 1; visibility: visible;
     transition: opacity 1.05s var(--ease-velvet), visibility 0s;
   }
-  /* Original bioluminescent midnight-indigo, obsidian-plum, and warm champagne silk light fields */
+  /* Harmonized Obsidian-Velvet, Warm Champagne & Whisper Crimson-Burgundy Atmosphere (matches CELİL crimson slash!) */
   .silk-veil {
     position: absolute; border-radius: 50%;
-    filter: blur(110px);
+    filter: blur(118px);
     mix-blend-mode: screen;
     will-change: transform;
     transition: opacity 1.2s var(--ease-velvet);
   }
-  .app.manifesto-open .silk-veil { opacity: 0.46; }
   .sv-1 {
-    width: 68vw; height: 64vw; left: -12vw; top: -20vw;
-    background: radial-gradient(circle, rgba(164, 134, 214, 0.34) 0%, rgba(64, 48, 126, 0.22) 45%, transparent 74%);
-    animation: silkDrift1 20s ease-in-out infinite alternate;
+    width: 66vw; height: 62vw; left: -14vw; top: -22vw;
+    background: radial-gradient(circle, rgba(214, 174, 126, 0.22) 0%, rgba(112, 54, 42, 0.16) 46%, transparent 74%);
+    animation: silkDrift1 22s ease-in-out infinite alternate;
   }
   .sv-2 {
-    width: 64vw; height: 60vw; right: -10vw; top: -10vw;
-    background: radial-gradient(circle, rgba(226, 178, 114, 0.30) 0%, rgba(132, 72, 46, 0.20) 48%, transparent 74%);
+    width: 64vw; height: 60vw; right: -12vw; bottom: -18vw;
+    background: radial-gradient(circle, rgba(196, 36, 46, 0.22) 0%, rgba(92, 16, 28, 0.16) 48%, transparent 74%);
     animation: silkDrift2 24s ease-in-out infinite alternate;
   }
   .sv-3 {
-    width: 72vw; height: 58vw; left: 16vw; bottom: -26vw;
-    background: radial-gradient(circle, rgba(84, 126, 186, 0.26) 0%, rgba(36, 42, 82, 0.20) 50%, transparent 74%);
-    animation: silkDrift3 22s ease-in-out infinite alternate;
+    width: 68vw; height: 56vw; left: 18vw; bottom: -26vw;
+    background: radial-gradient(circle, rgba(168, 148, 194, 0.14) 0%, rgba(44, 34, 62, 0.14) 50%, transparent 74%);
+    animation: silkDrift3 26s ease-in-out infinite alternate;
   }
   .silk-vignette {
     position: absolute; inset: 0;
@@ -924,30 +923,30 @@
     transition: opacity 0.92s var(--ease-velvet) 0.14s, transform 0.98s var(--ease-velvet) 0.14s, visibility 0s;
   }
 
-  /* Opening Screen: Ultra-Silky Apple Setup Choreography — Centered Luminous "Merhaba," -> Smooth Lift -> Unified Liquid Letter Reveal */
+  /* Opening Screen: Apple Setup Choreography — Luminous "Merhaba!" -> Morphs to Noble "Merhaba," -> Editorial Serif Letter -> Brush Signature */
   .intro-letter-wrap {
-    max-width: 710px; width: 100%;
+    max-width: 730px; width: 100%;
     display: flex; flex-direction: column;
     text-align: left;
   }
   .intro-hello {
     position: relative;
-    display: inline-block;
+    display: inline-flex; align-items: baseline;
     align-self: flex-start;
     transform-origin: center center;
     font-family: var(--fraunces); font-optical-sizing: auto;
-    font-size: clamp(46px, 4.8vw, 66px);
+    font-size: clamp(48px, 5vw, 68px);
     font-weight: 330; font-style: italic;
     letter-spacing: -0.028em; line-height: 1.08;
     background: linear-gradient(
       105deg,
-      rgba(255, 255, 255, 0.74) 0%,
-      rgba(255, 255, 255, 0.94) 34%,
+      rgba(255, 250, 244, 0.78) 0%,
+      rgba(255, 252, 248, 0.96) 34%,
       #fff8eb 47%,
       #ffffff 52%,
       #f6ddb4 58%,
-      rgba(255, 255, 255, 0.88) 72%,
-      rgba(255, 255, 255, 0.76) 100%
+      rgba(255, 250, 244, 0.90) 72%,
+      rgba(255, 250, 244, 0.78) 100%
     );
     background-size: 260% 100%;
     background-position: 110% 50%;
@@ -955,47 +954,97 @@
     color: transparent;
     margin-bottom: 24px;
     opacity: 0;
-    transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.44);
+    transform: translate3d(calc(min(365px, 44vw) - 50%), 148px, 0) scale(1.46);
     filter: drop-shadow(0 0 0px rgba(255, 236, 200, 0));
     will-change: transform, opacity, filter, background-position;
   }
   .app.booted.intro-open .intro-hello {
-    animation:
-      helloEntrance 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.10s forwards,
-      helloShine 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards,
-      helloLift 1.05s cubic-bezier(0.19, 1, 0.22, 1) 1.55s forwards,
-      helloIdleGlow 5.5s ease-in-out 2.8s infinite alternate;
+    animation: helloSequence 2.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
   }
-  .app.instant .intro-hello {
+  .app.instant.intro-open .intro-hello {
     animation: none;
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
-    background-position: 50% 50%;
-    filter: drop-shadow(0 0 26px rgba(255, 234, 198, 0.32));
+    background-position: 36% 50%;
+    filter: drop-shadow(0 0 22px rgba(255, 234, 198, 0.28));
   }
-  @keyframes helloEntrance {
-    0%   { opacity: 0; transform: translate3d(calc(min(355px, 44vw) - 50%), 148px, 0) scale(1.38); }
-    100% { opacity: 1; transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.44); }
-  }
-  @keyframes helloShine {
-    0%   { background-position: 110% 50%; filter: drop-shadow(0 0 8px rgba(255, 234, 198, 0.14)); }
-    52%  { background-position: 46% 50%;  filter: drop-shadow(0 0 42px rgba(255, 238, 204, 0.64)) drop-shadow(0 0 14px rgba(255, 255, 255, 0.46)); }
-    100% { background-position: 24% 50%;  filter: drop-shadow(0 0 24px rgba(255, 234, 198, 0.34)); }
-  }
-  @keyframes helloLift {
-    0%   { transform: translate3d(calc(min(355px, 44vw) - 50%), 136px, 0) scale(1.44); }
-    100% { transform: translate3d(0, 0, 0) scale(1); }
-  }
-  @keyframes helloIdleGlow {
-    0%   { background-position: 24% 50%; filter: drop-shadow(0 0 20px rgba(255, 234, 198, 0.26)); }
-    100% { background-position: 62% 50%; filter: drop-shadow(0 0 32px rgba(255, 238, 206, 0.44)); }
+  @keyframes helloSequence {
+    0% {
+      opacity: 0;
+      transform: translate3d(calc(min(365px, 44vw) - 50%), 152px, 0) scale(1.38);
+      background-position: 110% 50%;
+      filter: drop-shadow(0 0 6px rgba(255, 234, 198, 0.10));
+    }
+    24% {
+      opacity: 1;
+      transform: translate3d(calc(min(365px, 44vw) - 50%), 136px, 0) scale(1.46);
+      background-position: 86% 50%;
+      filter: drop-shadow(0 0 18px rgba(255, 234, 198, 0.26));
+    }
+    46% {
+      opacity: 1;
+      transform: translate3d(calc(min(365px, 44vw) - 50%), 136px, 0) scale(1.46);
+      background-position: 44% 50%;
+      filter: drop-shadow(0 0 48px rgba(255, 238, 204, 0.72)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.52));
+    }
+    60% {
+      opacity: 1;
+      transform: translate3d(calc(min(365px, 44vw) - 50%), 136px, 0) scale(1.46);
+      background-position: 28% 50%;
+      filter: drop-shadow(0 0 28px rgba(255, 234, 198, 0.38));
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      background-position: 36% 50%;
+      filter: drop-shadow(0 0 22px rgba(255, 234, 198, 0.26));
+    }
   }
 
-  /* Unified silky curtain reveal — zero choppy chunking or "ping" stutter */
+  /* Seamless "!" -> "," punctuation morph as the greeting settles into a personal letter */
+  .hello-punct {
+    position: relative;
+    display: inline-block;
+    width: 0.42em;
+    color: #fff6e8;
+  }
+  .p-bang, .p-comma {
+    display: inline-block;
+    transition: opacity 0.62s var(--ease-velvet), transform 0.68s var(--ease-velvet);
+  }
+  .p-bang {
+    color: #fff6e8;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  .p-comma {
+    position: absolute; left: 0; top: 0;
+    color: #f4dfc4;
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.72);
+  }
+  .app.booted.intro-open .p-bang {
+    animation: bangOut 0.62s var(--ease-velvet) 1.72s forwards;
+  }
+  .app.booted.intro-open .p-comma {
+    animation: commaIn 0.72s var(--ease-velvet) 1.92s forwards;
+  }
+  .app.instant.intro-open .p-bang { animation: none; opacity: 0; }
+  .app.instant.intro-open .p-comma { animation: none; opacity: 1; transform: none; }
+  @keyframes bangOut {
+    0%   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    100% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.62); }
+  }
+  @keyframes commaIn {
+    0%   { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.72); }
+    100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+
+  /* Noble, harmonious editorial serif letter unveiling smoothly as ONE silky breath */
   .intro-prose-wrap {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
-    transition: opacity 1.15s cubic-bezier(0.19, 1, 0.22, 1) 1.92s, transform 1.25s cubic-bezier(0.19, 1, 0.22, 1) 1.92s;
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 1.18s cubic-bezier(0.19, 1, 0.22, 1) 2.02s, transform 1.28s cubic-bezier(0.19, 1, 0.22, 1) 2.02s;
     will-change: opacity, transform;
   }
   .app.booted.intro-open .intro-prose-wrap {
@@ -1003,21 +1052,49 @@
     transform: translate3d(0, 0, 0);
   }
   .intro-prose {
-    font-family: var(--sans);
-    font-size: clamp(16px, 1.24vw, 18.5px);
-    font-weight: 350; line-height: 1.84; letter-spacing: -0.008em;
-    color: rgba(245, 245, 247, 0.88);
+    font-family: var(--body-serif); font-optical-sizing: auto;
+    font-size: clamp(19px, 1.48vw, 22.5px);
+    font-weight: 300; line-height: 1.78; letter-spacing: -0.006em;
+    color: rgba(247, 243, 238, 0.90);
     text-wrap: pretty;
   }
 
   .intro-nav-prompt {
     margin-top: 38px; padding-top: 26px;
     border-top: 1px solid rgba(255, 255, 255, 0.09);
-    display: flex; align-items: center; gap: 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
     opacity: 0; transform: translate3d(0, 12px, 0);
-    transition: opacity 1.05s cubic-bezier(0.19, 1, 0.22, 1) 2.38s, transform 1.15s cubic-bezier(0.19, 1, 0.22, 1) 2.38s;
+    transition: opacity 1.05s cubic-bezier(0.19, 1, 0.22, 1) 2.48s, transform 1.15s cubic-bezier(0.19, 1, 0.22, 1) 2.48s;
   }
   .app.booted.intro-open .intro-nav-prompt { opacity: 1; transform: translate3d(0, 0, 0); }
+
+  .intro-keys-group {
+    display: flex; align-items: center; gap: 18px;
+  }
+
+  /* Celil's personal brush-ink signature with smooth left-to-right signing reveal */
+  .intro-sign {
+    height: clamp(46px, 4.4vw, 60px);
+    width: auto;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 18px rgba(229, 30, 37, 0.16));
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  .app.booted.intro-open .intro-sign {
+    animation: signWrite 1.15s cubic-bezier(0.22, 1, 0.36, 1) 2.68s forwards;
+  }
+  .app.instant.intro-open .intro-sign {
+    animation: none;
+    clip-path: inset(0 0% 0 0);
+    opacity: 0.94;
+  }
+  @keyframes signWrite {
+    0%   { clip-path: inset(0 100% 0 0); opacity: 0.35; }
+    100% { clip-path: inset(0 0% 0 0);   opacity: 0.94; }
+  }
 
   /* Ultra-Modern Floating Translucent Glass Arrow Keycaps (zero clunky plastic bezel!) */
   .mac-kbd {
@@ -1237,24 +1314,27 @@
     <!-- Opening Screen: Celil's Verbatim Personal Letter FIRST + Modern Floating Glass Arrow Keys -->
     <div class="gate gate-intro" id="gate-intro">
       <div class="intro-letter-wrap">
-        <h1 class="intro-hello">Merhaba,</h1>
+        <h1 class="intro-hello">Merhaba<span class="hello-punct" aria-hidden="true"><span class="p-bang">!</span><span class="p-comma">,</span></span></h1>
         <div class="intro-prose-wrap">
           <p class="intro-prose" id="intro-prose">Fikir ağacıma hoş geldin. Kendimi bildim bileli yazmayı ve yazdıklarımı paylaşmayı seven bir insanım. Bu zamana kadar önce Discord'daki felsefe ve kitap sunucularında, sonrasında Reddit'te, en sonunda da Medium'da yazılarımı paylaştım. Yıllar sonra yazmaktan çok "kendimi ifade etme" kavramına yakın olduğumu fark ettim. Hatta yabancı bir dilde bile kendimi "Celilce" ifade edebildiğimi gördüm. Burada sana göstermek istediğim şey; bilgilerden ya da yakaladığım detaylardan ziyade, olguların bana nasıl etki ettiği ve bunları nasıl içselleştirdiğim. Ben bana benzeyen insanların içeriklerini, sanatlarını gördüğümde kıpır kıpır oluyorum; dilerim aynı etkiyi ben de muhataplarında bırakabilirim.</p>
         </div>
         <div class="intro-nav-prompt">
-          <div class="mac-kbd" id="intro-kbd" aria-label="Yön tuşları">
-            <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
-            <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol yön tuşu"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></button>
-            <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
-            <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ yön tuşu"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
+          <div class="intro-keys-group">
+            <div class="mac-kbd" id="intro-kbd" aria-label="Yön tuşları">
+              <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
+              <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol yön tuşu"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></button>
+              <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
+              <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ yön tuşu"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
+            </div>
+            <p class="mac-keys-label">Lütfen yön tuşlarını kullanın.</p>
           </div>
-          <p class="mac-keys-label">Lütfen yön tuşlarını kullanın.</p>
+          <img class="intro-sign" src="assets/celil-imza.png" alt="Celil" />
         </div>
       </div>
     </div>
   </div>
 
-<script src="leaves.js?v=14"></script>
+<script src="leaves.js?v=16"></script>
 <script>
 "use strict";
 
