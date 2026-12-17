@@ -252,49 +252,46 @@
     opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto;
   }
 
-  /* Tactile Smoked-Glass Segmented Control with Gliding Liquid Indicator */
+  /* Independent Ultra-Transparent Floating Glass Navigation Buttons */
   .tabs {
-    position: relative;
-    display: inline-flex; align-items: center; gap: 2px;
-    padding: 4px;
-    border-radius: 999px;
-    background: rgba(12, 13, 18, 0.44);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 12px 32px -12px rgba(0, 0, 0, 0.78);
-    backdrop-filter: blur(22px) saturate(160%);
-    -webkit-backdrop-filter: blur(22px) saturate(160%);
-  }
-  .tab-pill {
-    position: absolute; top: 4px; bottom: 4px; left: 0;
-    border-radius: 999px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%);
-    border: 1px solid var(--accent-border);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.24),
-      0 0 20px -8px var(--accent-glow);
-    pointer-events: none;
-    transition:
-      transform 0.56s var(--ease-velvet),
-      width 0.56s var(--ease-velvet),
-      border-color 0.5s ease,
-      box-shadow 0.5s ease;
-    will-change: transform, width;
+    display: inline-flex; align-items: center; gap: 10px;
   }
   .tab {
-    position: relative; z-index: 1;
-    height: 30px; padding: 0 18px;
+    position: relative;
+    height: 36px; padding: 0 19px;
     border-radius: 999px;
     font-family: var(--sans);
-    font-size: 13px; font-weight: 500; letter-spacing: -0.006em;
-    color: rgba(245, 245, 247, 0.54);
-    transition: color 0.34s var(--ease);
+    font-size: 13px; font-weight: 450; letter-spacing: 0.008em;
+    color: rgba(245, 245, 247, 0.58);
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    transition:
+      color 0.34s var(--ease),
+      background 0.36s var(--ease),
+      border-color 0.38s var(--ease),
+      box-shadow 0.42s var(--ease),
+      transform 0.28s var(--ease-spring);
   }
-  .tab:hover { color: rgba(245, 245, 247, 0.88); }
-  .tab.is-active { color: #ffffff; }
+  .tab:hover {
+    color: rgba(245, 245, 247, 0.94);
+    background: rgba(255, 255, 255, 0.065);
+    border-color: rgba(255, 255, 255, 0.20);
+    transform: translateY(-1px);
+  }
+  .tab:active { transform: scale(0.96); }
+  .tab.is-active {
+    color: #ffffff; font-weight: 500;
+    background: rgba(255, 255, 255, 0.095);
+    border-color: var(--accent-border);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 8px 24px -10px rgba(0, 0, 0, 0.68),
+      0 0 22px -10px var(--accent-glow);
+  }
 
-  /* Right utility triad: Letterboxd · 1000Kitap · Sound (identical 36x36 smoked glass spheres) */
+  /* Right utility triad: Letterboxd · 1000Kitap · Sound (identical 36x36 ultra-transparent smoked glass circles) */
   .top-tools {
     display: inline-flex; align-items: center; gap: 10px;
   }
@@ -302,12 +299,12 @@
     position: relative;
     width: 36px; height: 36px; border-radius: 50%;
     display: inline-grid; place-items: center;
-    color: rgba(245, 245, 247, 0.84);
-    background: rgba(14, 15, 20, 0.48);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 22px -10px rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(18px) saturate(150%);
-    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    color: rgba(245, 245, 247, 0.86);
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 22px -10px rgba(0, 0, 0, 0.68);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
     transition:
       color 0.3s ease,
       border-color 0.32s ease,
@@ -317,10 +314,10 @@
   }
   .glass-icon-btn:hover {
     color: #ffffff;
-    border-color: var(--accent-border);
+    border-color: rgba(255, 255, 255, 0.26);
     background: rgba(255, 255, 255, 0.09);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 26px -8px rgba(0, 0, 0, 0.85), 0 0 22px -8px var(--accent-glow);
-    transform: translateY(-1px) scale(1.05);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 26px -8px rgba(0, 0, 0, 0.82);
+    transform: translateY(-1px) scale(1.06);
   }
   .glass-icon-btn:active { transform: scale(0.95); }
 
@@ -330,11 +327,11 @@
     position: absolute; top: calc(100% + 10px); left: 50%;
     transform: translate3d(-50%, -4px, 0);
     padding: 5px 10px; border-radius: 7px;
-    background: rgba(12, 13, 18, 0.86);
+    background: rgba(10, 11, 15, 0.88);
     border: 1px solid rgba(255, 255, 255, 0.12);
     backdrop-filter: blur(16px);
     font-size: 11px; font-weight: 450; letter-spacing: 0.02em;
-    color: rgba(245, 245, 247, 0.88);
+    color: rgba(245, 245, 247, 0.90);
     white-space: nowrap; pointer-events: none;
     opacity: 0;
     transition: opacity 0.24s var(--ease), transform 0.28s var(--ease);
@@ -344,17 +341,19 @@
     transform: translate3d(-50%, 0, 0);
   }
 
-  /* Letterboxd 3-dot mark blooms into authentic orange/green/blue on hover */
-  .ico-lb { width: 21px; height: 21px; display: block; }
-  .ico-lb circle { fill: currentColor; opacity: 0.92; transition: fill 0.32s ease, opacity 0.32s ease; }
-  .btn-lb:hover { border-color: rgba(255, 160, 80, 0.42); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 22px -6px rgba(0, 224, 84, 0.42); }
-  .btn-lb:hover .lb-1 { fill: #ff8000; opacity: 1; }
-  .btn-lb:hover .lb-2 { fill: #00e054; opacity: 1; }
-  .btn-lb:hover .lb-3 { fill: #40bcf4; opacity: 1; }
+  /* Letterboxd official full-color 3-dot emblem with white lens overlaps (always full color) */
+  .ico-lb { width: 22px; height: 22px; display: block; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45)); }
+  .btn-lb:hover {
+    border-color: rgba(255, 168, 86, 0.42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 22px -6px rgba(0, 224, 84, 0.42);
+  }
 
-  /* 1000Kitap crisp book + 1K literary emblem blooms into warm bookish amber on hover */
-  .ico-1k { width: 18px; height: 18px; display: block; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s ease; }
-  .btn-1k:hover { border-color: rgba(235, 158, 96, 0.48); color: #f2b076; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 22px -6px rgba(235, 158, 96, 0.42); }
+  /* 1000Kitap official redrawn white "1" + crimson "k" logo (always full color) */
+  .ico-1k { width: 19px; height: 19px; display: block; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45)); }
+  .btn-1k:hover {
+    border-color: rgba(229, 30, 37, 0.52);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 0 22px -6px rgba(229, 30, 37, 0.48);
+  }
 
   .mute-btn.is-muted { color: rgba(245, 245, 247, 0.32); border-color: rgba(255, 255, 255, 0.08); }
   .mute-btn svg {
@@ -993,48 +992,56 @@
   }
   .app.booted .intro-nav-prompt { opacity: 1; transform: translate3d(0, 0, 0); }
 
-  /* Authentic MacBook Pro Space Black Inverted-T Arrow Keycap Graphic */
+  /* Ultra-Modern Floating Translucent Glass Arrow Keycaps (zero clunky plastic bezel!) */
   .mac-kbd {
     display: grid;
-    grid-template-columns: repeat(3, 42px);
-    grid-template-rows: repeat(2, 24px);
-    gap: 5px;
-    padding: 8px 9px;
-    border-radius: 11px;
-    background: linear-gradient(180deg, rgba(16, 17, 22, 0.84) 0%, rgba(9, 10, 13, 0.94) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.82), 0 14px 34px -10px rgba(0, 0, 0, 0.78);
+    grid-template-columns: repeat(3, 36px);
+    grid-template-rows: repeat(2, 26px);
+    gap: 6px;
   }
   .mac-key {
     display: grid; place-items: center;
-    border-radius: 5px;
-    background: linear-gradient(180deg, #2c2e35 0%, #191b20 100%);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.13);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 1.5px 0 #07080a,
-      0 3px 7px rgba(0, 0, 0, 0.58);
-    color: rgba(245, 245, 247, 0.78);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    color: rgba(245, 245, 247, 0.72);
     cursor: pointer;
-    transition: transform 0.15s var(--ease), background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.22s var(--ease-spring), background 0.26s ease, border-color 0.26s ease, color 0.26s ease, box-shadow 0.28s ease;
   }
-  .mac-key svg { width: 8px; height: 8px; fill: currentColor; display: block; }
+  .mac-key svg {
+    width: 11px; height: 11px;
+    stroke: currentColor; fill: none;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+    display: block;
+  }
   .mac-key.k-up { grid-column: 2; grid-row: 1; }
   .mac-key.k-left { grid-column: 1; grid-row: 2; }
   .mac-key.k-down { grid-column: 2; grid-row: 2; }
   .mac-key.k-right { grid-column: 3; grid-row: 2; }
+
+  @keyframes keyBreathe {
+    0%, 100% { border-color: rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.035); }
+    50%      { border-color: rgba(244, 223, 196, 0.34); background: rgba(255, 255, 255, 0.085); color: #ffffff; }
+  }
+  .app.intro-open.booted .mac-key.k-right { animation: keyBreathe 3.2s ease-in-out 1.4s infinite; }
+
   .mac-key.is-lit, .mac-key:hover {
-    transform: translateY(1px);
-    background: linear-gradient(180deg, #3f3c46 0%, #27262e 100%);
-    border-color: rgba(244, 214, 168, 0.72);
+    animation: none;
+    transform: translateY(-1px) scale(1.04);
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(244, 223, 196, 0.58);
     color: #ffffff;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28),
-      0 0 16px rgba(244, 214, 168, 0.42);
+      inset 0 1px 0 rgba(255, 255, 255, 0.30),
+      0 0 18px -2px rgba(244, 223, 196, 0.38);
   }
+  .mac-key:active { transform: scale(0.94); }
   .mac-keys-label {
     font-size: 13.5px; font-weight: 400; letter-spacing: 0.01em;
-    color: rgba(245, 245, 247, 0.72);
+    color: rgba(245, 245, 247, 0.68);
   }
 
   /* Gate 2: Celil's Verbatim Personal Manifesto */
@@ -1074,14 +1081,15 @@
   .app.manifesto-open .mani-footer { opacity: 1; transform: translate3d(0, 0, 0); }
 
   .mani-keys-mini {
-    display: flex; align-items: center; gap: 16px;
+    display: flex; align-items: center; gap: 18px;
   }
   .mani-keys-mini .mac-kbd {
-    grid-template-columns: repeat(3, 34px);
-    grid-template-rows: repeat(2, 20px);
-    gap: 4px; padding: 6px 7px; border-radius: 9px;
+    grid-template-columns: repeat(3, 30px);
+    grid-template-rows: repeat(2, 22px);
+    gap: 5px;
   }
-  .mani-keys-mini .mac-key svg { width: 7px; height: 7px; }
+  .mani-keys-mini .mac-key { border-radius: 6px; }
+  .mani-keys-mini .mac-key svg { width: 9.5px; height: 9.5px; }
 
   .mani-enter {
     display: inline-flex; align-items: center; gap: 10px;
@@ -1118,26 +1126,28 @@
       <div class="scrim" aria-hidden="true"></div>
       <canvas id="particles" aria-hidden="true"></canvas>
 
-      <!-- Top Bar: VisionOS Smoked-Glass Segmented Tabs + Letterboxd, 1000Kitap & Sound -->
+      <!-- Top Bar: Independent Ultra-Transparent Glass Tabs + Official Full-Color Letterboxd, 1000Kitap & Sound -->
       <header class="topbar" role="banner">
         <nav class="tabs" id="tabs-nav" role="tablist" aria-label="Bölümler">
-          <div class="tab-pill" id="tab-pill" aria-hidden="true"></div>
           <button type="button" class="tab is-active" role="tab" aria-selected="true" id="tab-quotes">Alıntılar</button>
           <button type="button" class="tab" role="tab" aria-selected="false" id="tab-writings">Yazılar</button>
         </nav>
 
         <div class="top-tools">
           <a href="https://letterboxd.com/celilyldrm/" target="_blank" rel="noopener noreferrer" class="glass-icon-btn btn-lb" data-tip="Letterboxd" aria-label="Letterboxd profilim">
-            <svg class="ico-lb" viewBox="0 0 28 14" aria-hidden="true">
-              <circle class="lb-1" cx="7.4" cy="7" r="4.1"></circle>
-              <circle class="lb-2" cx="14" cy="7" r="4.1"></circle>
-              <circle class="lb-3" cx="20.6" cy="7" r="4.1"></circle>
+            <svg class="ico-lb" viewBox="0 0 380 144" aria-hidden="true">
+              <circle cx="71" cy="72" r="70" fill="#FF8000"/>
+              <circle cx="190" cy="72" r="70" fill="#00E054"/>
+              <circle cx="309" cy="72" r="70" fill="#40BCF4"/>
+              <path d="M130.5 109C123.8 98.3 119.9 85.6 119.9 72C119.9 58.4 123.8 45.7 130.5 35C137.2 45.7 141.1 58.4 141.1 72C141.1 85.6 137.2 98.3 130.5 109Z" fill="#FFFFFF"/>
+              <path d="M249.5 35C256.2 45.7 260.1 58.4 260.1 72C260.1 85.6 256.2 98.3 249.5 109C242.8 98.3 238.9 85.6 238.9 72C238.9 58.4 242.8 45.7 249.5 35Z" fill="#FFFFFF"/>
             </svg>
           </a>
           <a href="https://1000kitap.com/celillesenn" target="_blank" rel="noopener noreferrer" class="glass-icon-btn btn-1k" data-tip="1000Kitap" aria-label="1000Kitap profilim">
-            <svg class="ico-1k" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v15.5a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16V5.5z"></path>
-              <path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v15.5a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 16V5.5z"></path>
+            <svg class="ico-1k" viewBox="0 0 28 28" aria-hidden="true">
+              <!-- Official 1000Kitap "1" (pure white) + "k" (signature red #E51E25) -->
+              <path fill="#FFFFFF" d="M7.45 4.2h3.15c.22 0 .4.18.4.4v18.8c0 .22-.18.4-.4.4H7.8c-.22 0-.4-.18-.4-.4V9.45L4.3 12.1c-.18.15-.45.13-.6-.04l-1.55-1.75c-.15-.17-.13-.43.04-.58l4.98-5.38c.08-.1.18-.15.28-.15z"/>
+              <path fill="#E51E25" d="M13.6 4.2h2.85c.22 0 .4.18.4.4v10.25l5.15-5.68c.08-.09.19-.14.31-.14h3.3c.34 0 .52.4.29.66l-5.62 6.08 6.18 7.36c.22.26.03.67-.31.67h-3.35c-.13 0-.25-.06-.33-.16l-4.7-5.94-.92.96v4.74c0 .22-.18.4-.4.4H13.6c-.22 0-.4-.18-.4-.4V4.6c0-.22.18-.4.4-.4z"/>
             </svg>
           </a>
           <button type="button" class="glass-icon-btn mute-btn" id="btn-mute" data-tip="Ses" aria-label="Sesi aç / kapat">
@@ -1203,10 +1213,10 @@
         <h1 class="merhaba-word">Merhaba</h1>
         <div class="intro-nav-prompt">
           <div class="mac-kbd" id="intro-kbd" aria-label="Yön tuşları">
-            <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 10 10"><polygon points="5,2 9,8 1,8"/></svg></button>
-            <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol yön tuşu"><svg viewBox="0 0 10 10"><polygon points="2,5 8,1 8,9"/></svg></button>
-            <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı yön tuşu"><svg viewBox="0 0 10 10"><polygon points="5,8 1,2 9,2"/></svg></button>
-            <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ yön tuşu"><svg viewBox="0 0 10 10"><polygon points="8,5 2,1 2,9"/></svg></button>
+            <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
+            <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol yön tuşu"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></button>
+            <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı yön tuşu"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
+            <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ yön tuşu"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
           </div>
           <p class="mac-keys-label">Lütfen yön tuşlarını kullanın.</p>
         </div>
@@ -1221,10 +1231,10 @@
         <div class="mani-footer">
           <div class="mani-keys-mini">
             <div class="mac-kbd" id="mani-kbd" aria-label="Yön tuşları">
-              <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı"><svg viewBox="0 0 10 10"><polygon points="5,2 9,8 1,8"/></svg></button>
-              <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol"><svg viewBox="0 0 10 10"><polygon points="2,5 8,1 8,9"/></svg></button>
-              <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı"><svg viewBox="0 0 10 10"><polygon points="5,8 1,2 9,2"/></svg></button>
-              <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ"><svg viewBox="0 0 10 10"><polygon points="8,5 2,1 2,9"/></svg></button>
+              <button type="button" class="mac-key k-up" data-key="ArrowUp" aria-label="Yukarı"><svg viewBox="0 0 16 16"><path d="M8 12.5V3.5M4.2 7.2L8 3.5l3.8 3.7"/></svg></button>
+              <button type="button" class="mac-key k-left" data-key="ArrowLeft" aria-label="Sol"><svg viewBox="0 0 16 16"><path d="M12.5 8H3.5M7.2 4.2L3.5 8l3.7 3.8"/></svg></button>
+              <button type="button" class="mac-key k-down" data-key="ArrowDown" aria-label="Aşağı"><svg viewBox="0 0 16 16"><path d="M8 3.5v9M4.2 8.8L8 12.5l3.8-3.7"/></svg></button>
+              <button type="button" class="mac-key k-right" data-key="ArrowRight" aria-label="Sağ"><svg viewBox="0 0 16 16"><path d="M3.5 8h9M8.8 4.2L12.5 8l-3.7 3.8"/></svg></button>
             </div>
             <span class="mac-keys-label">Devam etmek için yön tuşlarına basın.</span>
           </div>
@@ -1567,8 +1577,6 @@ const Particles = (() => {
   const $ = s => document.querySelector(s);
 
   const slidesEl = $('#slides');
-  const tabsNav = $('#tabs-nav');
-  const tabPill = $('#tab-pill');
   const tabQuotes = $('#tab-quotes');
   const tabWritings = $('#tab-writings');
   const btnMute = $('#btn-mute');
@@ -1635,14 +1643,8 @@ const Particles = (() => {
     btnOpen.addEventListener('pointerleave', () => { btnOpen.style.transform = ''; });
   }
 
-  /* ---- Gliding Segmented Pill Sync ---- */
-  function syncTabPill() {
-    const active = curTab === 'quotes' ? tabQuotes : tabWritings;
-    if (!active || !tabPill) return;
-    tabPill.style.width = active.offsetWidth + 'px';
-    tabPill.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
-  }
-  window.addEventListener('resize', () => { syncTabPill(); syncWritingGlide(); });
+  function syncTabPill() {}
+  window.addEventListener('resize', () => { syncWritingGlide(true); });
 
   /* ---- Build Full-Bleed Cinema Slides ---- */
   function buildMediaMarkup(item, isStill) {
